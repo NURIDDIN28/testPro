@@ -1,0 +1,47 @@
+# ========================================================
+#              GIT IGNORE SOZLAMALARI
+# ========================================================
+
+# 1. Muhit va maxfiy ma'lumotlar (hech qachon git ga kirmasin!)
+.env
+.env.*
+!.env.example
+
+# 2. Python va virtual muhitlar
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+ENV/
+build/
+dist/
+*.egg-info/
+
+# 3. SQLite ma'lumotlar bazasi va fayllari
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+testpro.db
+data/
+/data/
+
+# 4. Foydalanuvchilar yuklagan rasmlar va fayllar
+webapp/uploads/q_*
+uploads/
+
+# 5. Zaxira va vaqtinchalik fayllar
+*.bak
+*.tmp
+*.log
+
+# 6. Muharrir va operatsion tizim fayllari
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

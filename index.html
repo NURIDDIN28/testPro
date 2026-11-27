@@ -1,0 +1,4014 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <title>TestPro — Informatika Attestatsiyasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', SFMono-Regular, Consolas, monospace;
+
+      --bg: #f8fafc;
+      --bg-gradient: radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.05) 0px, transparent 50%),
+                         radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.05) 0px, transparent 50%);
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --surface-hover: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --text-subtle: #94a3b8;
+      --border: #e2e8f0;
+      --border-subtle: #f1f5f9;
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-subtle: rgba(37, 99, 235, 0.08);
+      --primary-border: rgba(37, 99, 235, 0.22);
+      --primary-gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      --primary-glow: 0 4px 16px -2px rgba(37, 99, 235, 0.32);
+      --primary-text: #ffffff;
+
+      --success: #059669;
+      --success-hover: #047857;
+      --success-subtle: rgba(5, 150, 105, 0.08);
+      --success-border: rgba(5, 150, 105, 0.25);
+
+      --danger: #e11d48;
+      --danger-subtle: rgba(225, 29, 72, 0.08);
+      --danger-border: rgba(225, 29, 72, 0.25);
+
+      --warning: #d97706;
+      --warning-subtle: rgba(217, 119, 6, 0.1);
+
+      --gold: #d97706;
+      --gold-subtle: rgba(245, 158, 11, 0.12);
+      --gold-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      --gold-border: rgba(245, 158, 11, 0.35);
+
+      --radius-xs: 6px;
+      --radius-sm: 10px;
+      --radius: 16px;
+      --radius-lg: 22px;
+      --radius-full: 9999px;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+      --shadow-md: 0 6px 16px -2px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.02);
+      --shadow-lg: 0 16px 32px -4px rgba(15, 23, 42, 0.08), 0 4px 8px -4px rgba(15, 23, 42, 0.03);
+
+      --nav-bg: rgba(255, 255, 255, 0.85);
+      --nav-border: rgba(226, 232, 240, 0.85);
+      --card-border: rgba(226, 232, 240, 0.85);
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #080b11;
+      --bg-gradient: radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+                         radial-gradient(at 100% 100%, rgba(37, 99, 235, 0.1) 0px, transparent 50%);
+      --surface: #101726;
+      --surface-subtle: #172136;
+      --surface-hover: #1f2c47;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-subtle: rgba(255, 255, 255, 0.04);
+
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-subtle: rgba(59, 130, 246, 0.16);
+      --primary-border: rgba(59, 130, 246, 0.35);
+      --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      --primary-glow: 0 4px 20px -2px rgba(59, 130, 246, 0.45);
+      --primary-text: #ffffff;
+
+      --success: #10b981;
+      --success-hover: #34d399;
+      --success-subtle: rgba(16, 185, 129, 0.16);
+      --success-border: rgba(16, 185, 129, 0.35);
+
+      --danger: #f43f5e;
+      --danger-subtle: rgba(244, 63, 94, 0.16);
+      --danger-border: rgba(244, 63, 94, 0.35);
+
+      --warning: #f59e0b;
+      --warning-subtle: rgba(245, 158, 11, 0.16);
+
+      --gold: #fbbf24;
+      --gold-subtle: rgba(245, 158, 11, 0.18);
+      --gold-gradient: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      --gold-border: rgba(251, 191, 36, 0.35);
+
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.7);
+
+      --nav-bg: rgba(16, 23, 38, 0.88);
+      --nav-border: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 96px;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* TELEGRAM MINI APP SHELL */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--bg);
+      padding-bottom: 74px; /* pastki navigatsiya uchun joy */
+      box-shadow: 0 0 35px rgba(0, 0, 0, 0.05);
+    }
+
+    /* APP TOP HEADER */
+    .app-header {
+      width: 100%;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .app-header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-gradient);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--primary-glow);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      display: block;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 1px;
+    }
+    .app-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #app {
+      width: 100%;
+      padding: 14px 14px 24px;
+      animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      flex: 1;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .theme-toggle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .theme-toggle-btn:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    .icon {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--text);
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 17px;
+      margin: 16px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text);
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card.alert {
+      background: var(--primary-subtle);
+      border-color: var(--primary-border);
+    }
+
+    /* HERO PROFILES & BANNERS */
+    .profile-hero {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-hero::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -20%;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, var(--primary-subtle) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .av {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-full);
+      background: var(--surface-subtle);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 20px;
+      overflow: hidden;
+      flex: none;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-xs);
+    }
+    .av img { width: 100%; height: 100%; object-fit: cover; }
+    .av.sm { width: 38px; height: 38px; font-size: 14px; border-width: 1.5px; }
+    .av.lg { width: 64px; height: 64px; font-size: 24px; border-width: 2.5px; }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      line-height: 1.3;
+    }
+    .badge.active { background: var(--primary-subtle); color: var(--primary); border-color: var(--primary-border); }
+    .badge.gold { background: var(--gold-subtle); color: var(--gold); border-color: var(--gold-border); font-weight: 700; }
+    .badge.success { background: var(--success-subtle); color: var(--success); border-color: var(--success-border); }
+    .badge.danger { background: var(--danger-subtle); color: var(--danger); border-color: var(--danger-border); }
+
+    /* MINI APP METRICS & CHARTS */
+    .metric-grid-4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 12px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+    }
+    .metric-card:hover {
+      border-color: var(--primary-border);
+    }
+    .metric-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .metric-icon-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+    }
+    .metric-num {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .metric-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .metric-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    /* CHARTS DUAL GRID */
+    .charts-dual-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    /* SMART TABLE */
+    .smart-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+    .smart-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+    .smart-table th {
+      background: var(--surface-subtle);
+      padding: 12px 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .smart-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text);
+      vertical-align: middle;
+    }
+    .smart-table tr:hover td {
+      background: var(--surface-subtle);
+    }
+
+    @media (max-width: 900px) {
+      .metric-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .charts-dual-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 500px) {
+      .metric-grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* STATS GRID */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .stat {
+      text-align: center;
+      padding: 14px 10px;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .stat b {
+      font-size: 22px;
+      font-weight: 800;
+      display: block;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .stat span {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 3px;
+      display: block;
+    }
+
+    /* ROWS */
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background 0.15s ease;
+    }
+    .row:last-child { border: 0; padding-bottom: 0; }
+    .row .grow { flex: 1; min-width: 0; }
+    .row .t {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .row .sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* BUTTONS */
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: var(--radius-sm);
+      padding: 13px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: var(--font-main);
+      color: var(--primary-text);
+      background: var(--primary-gradient);
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: var(--primary-glow);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px -2px rgba(37, 99, 235, 0.45);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+      opacity: 0.94;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; transform: none; }
+    .btn.sm {
+      padding: 8px 14px;
+      font-size: 12.5px;
+      border-radius: var(--radius-sm);
+      width: auto;
+      box-shadow: none;
+    }
+    .btn.ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
+    }
+    .btn.ghost:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: var(--text-muted);
+    }
+    .btn.danger {
+      background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+      color: #fff;
+      box-shadow: 0 4px 14px -2px rgba(225, 29, 72, 0.35);
+    }
+    .btn.ok {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      box-shadow: 0 4px 14px -2px rgba(5, 150, 105, 0.35);
+    }
+    .btn.gold {
+      background: var(--gold-gradient);
+      color: #fff;
+      box-shadow: 0 4px 14px -2px rgba(217, 119, 6, 0.4);
+    }
+
+    /* ATTESTATION HERO CARD */
+    .attest-card {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(99, 102, 241, 0.12) 100%);
+      border: 1.5px solid var(--primary-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .attest-card::after {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* SEGMENTED CONTROL */
+    .seg {
+      display: flex;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+    .seg button {
+      flex: 1;
+      border: 0;
+      background: none;
+      color: var(--text-muted);
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: var(--font-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg button.on {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* FLOATING MINI APP BOTTOM NAV */
+    #nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--nav-border);
+      display: flex;
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 50;
+      box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.04);
+    }
+    #nav button {
+      flex: 1;
+      border: 0;
+      background: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      font-family: var(--font-main);
+      padding: 5px 2px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: color 0.15s ease, transform 0.1s ease;
+      position: relative;
+    }
+    #nav button.on {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    #nav button.on svg {
+      transform: translateY(-1px);
+    }
+    #nav button.on::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 16px;
+      height: 2.5px;
+      border-radius: var(--radius-full);
+      background: var(--primary);
+    }
+
+    /* TOAST */
+    #toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translate(-50%, -100px);
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s;
+      z-index: 150;
+      max-width: 90%;
+      box-shadow: var(--shadow-lg);
+      pointer-events: none;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+    }
+    #toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+    #toast.err { background: var(--danger); }
+    #toast.ok { background: var(--success); }
+    #toast.info { background: #0f172a; }
+
+    /* LOADERS */
+    .loader { display: grid; place-items: center; height: 50vh; }
+    .modal-loader { display: grid; place-items: center; padding: 48px 0; }
+    .spin {
+      width: 36px;
+      height: 36px;
+      border: 3.5px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: var(--radius-full);
+      animation: s 0.75s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+    }
+    @keyframes s { to { transform: rotate(360deg); } }
+
+    /* MODAL SYSTEM */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 11, 17, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 60;
+      display: flex;
+      align-items: flex-end;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .modal-content {
+      background: var(--surface);
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      padding: 16px 20px calc(24px + env(safe-area-inset-bottom));
+      box-shadow: var(--shadow-lg);
+      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      margin: 0 auto;
+      border-top: 1px solid var(--border);
+      position: relative;
+    }
+    .modal-sheet-handle {
+      width: 36px;
+      height: 4px;
+      border-radius: var(--radius-full);
+      background: var(--border);
+      margin: 0 auto 14px;
+    }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .modal-close {
+      background: var(--surface-subtle);
+      border: none;
+      border-radius: var(--radius-full);
+      width: 32px;
+      height: 32px;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s ease;
+    }
+    .modal-close:hover { background: var(--surface-hover); color: var(--text); }
+
+    /* EXAM SYSTEM UI */
+    .exam-progress-bar {
+      width: 100%;
+      height: 4px;
+      background: var(--border);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .exam-progress-fill {
+      height: 100%;
+      background: var(--primary-gradient);
+      transition: width 0.25s ease;
+    }
+
+    .exam-header {
+      position: sticky;
+      top: 56px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      z-index: 40;
+      margin-bottom: 12px;
+    }
+    .exam-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      background: var(--primary-subtle);
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--primary-border);
+    }
+    .exam-timer.urgent {
+      color: var(--danger);
+      background: var(--danger-subtle);
+      border-color: var(--danger-border);
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+    .palette {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 8px 2px 4px;
+      scrollbar-width: none;
+    }
+    .palette::-webkit-scrollbar { display: none; }
+    .pal-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      flex: none;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .pal-btn.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-subtle);
+      font-weight: 800;
+      box-shadow: 0 0 0 2px var(--primary-border);
+    }
+    .pal-btn.answered {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .pal-btn.flagged::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 6px;
+      height: 6px;
+      border-radius: var(--radius-full);
+      background: var(--warning);
+    }
+
+    /* OPTIONS */
+    .opt-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 9px;
+      cursor: pointer;
+      user-select: text;
+      transition: all 0.15s ease;
+    }
+    .opt-card:hover {
+      border-color: var(--primary-border);
+      background: var(--surface-hover);
+    }
+    .opt-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-subtle);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+    }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-xs);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 13px;
+      font-family: var(--font-mono);
+      display: grid;
+      place-items: center;
+      flex: none;
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+    .opt-card.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .opt-text {
+      font-size: 14px;
+      line-height: 1.48;
+      padding-top: 3px;
+      color: var(--text);
+    }
+
+    /* CODE BLOCKS IN QUESTIONS */
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.5;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      margin: 10px 0;
+      overflow-x: auto;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      user-select: text;
+    }
+
+    /* PODIUM */
+    .podium {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 12px;
+      margin: 20px 0 24px;
+    }
+    .pod-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      max-width: 104px;
+      text-align: center;
+    }
+    .pod-box {
+      width: 100%;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 4px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      position: relative;
+    }
+    .pod-item.first .pod-box {
+      height: 98px;
+      background: var(--gold-subtle);
+      border-color: var(--gold-border);
+      box-shadow: 0 4px 16px -2px rgba(245, 158, 11, 0.2);
+    }
+    .pod-item.second .pod-box { height: 78px; }
+    .pod-item.third .pod-box { height: 60px; background: rgba(148, 163, 184, 0.1); }
+
+    /* FORMS & INPUTS */
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-family: var(--font-main);
+      margin-bottom: 10px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-subtle);
+    }
+    label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+    }
+
+    @media (min-width: 600px) {
+      .modal-overlay {
+        align-items: center;
+        justify-content: center;
+      }
+      .modal-content {
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        animation: fadeIn 0.2s ease-out;
+      }
+      .modal-sheet-handle {
+        display: none;
+      }
+    }
+
+    /* PLAN CARDS */
+    .plan-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      position: relative;
+      background: var(--surface);
+      transition: all 0.15s ease;
+    }
+    .plan-card:hover {
+      border-color: var(--primary-border);
+    }
+    .plan-card.active {
+      border-color: var(--primary);
+      background: var(--primary-subtle);
+      box-shadow: 0 4px 16px -2px rgba(37, 99, 235, 0.15);
+    }
+    .plan-badge {
+      position: absolute;
+      top: -10px;
+      right: 14px;
+      background: var(--primary-gradient);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      box-shadow: var(--primary-glow);
+    }
+    .plan-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 4px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* CONFETTI CONTAINER */
+    #confetti-box {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      overflow: hidden;
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      animation: confettiFall 2.8s linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* QUESTION IMAGE STYLES */
+    .q-img-wrap {
+      margin: 10px 0 16px;
+      text-align: center;
+      position: relative;
+    }
+    .q-img-wrap img {
+      max-width: 100%;
+      max-height: 270px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-subtle);
+      box-shadow: var(--shadow-sm);
+      object-fit: contain;
+      cursor: zoom-in;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .q-img-wrap img:hover {
+      transform: scale(1.015);
+      box-shadow: var(--shadow-md);
+    }
+    .image-zoom-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 11, 17, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 999;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      cursor: zoom-out;
+      animation: fadeIn 0.2s ease;
+    }
+    .image-zoom-overlay img {
+      max-width: 95vw;
+      max-height: 88vh;
+      border-radius: 12px;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.6);
+      object-fit: contain;
+    }
+
+    canvas { max-height: 190px; margin-top: 6px; }
+  </style>
+</head>
+
+<body>
+  <div id="confetti-box"></div>
+  <div id="toast"></div>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="app-header-brand">
+        <div class="brand-logo">
+          <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">TestPro</span>
+          <span class="brand-sub">Informatika Attestatsiya</span>
+        </div>
+      </div>
+      <div class="app-header-actions">
+        <div id="header-user-badge"></div>
+        <button class="theme-toggle-btn" id="btn-quick-theme" title="Mavzuni almashtirish">
+          <svg class="icon" id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="app"><div class="loader"><div class="spin"></div></div></main>
+
+    <!-- TELEGRAM MINI APP BOTTOM NAVIGATION -->
+    <nav id="nav"></nav>
+  </div>
+  <div id="modal-container"></div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    try {
+      tg?.ready();
+      tg?.expand();
+      tg?.enableClosingConfirmation?.();
+    } catch (e) {}
+
+    const $ = s => document.querySelector(s);
+    const $$ = s => document.querySelectorAll(s);
+    const app = $('#app');
+
+    // Mavzu (Theme) tizimi
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem('theme', theme);
+      const bg = theme === 'dark' ? '#080b11' : '#f8fafc';
+      try {
+        tg?.setHeaderColor?.(bg);
+        tg?.setBackgroundColor?.(bg);
+      } catch (e) {}
+      updateThemeIcon(theme);
+    }
+
+    function updateThemeIcon(theme) {
+      const iconWrap = $('#theme-icon');
+      if (!iconWrap) return;
+      if (theme === 'dark') {
+        iconWrap.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+      } else {
+        iconWrap.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+    }
+
+    const initialTheme = localStorage.getItem('theme') || (tg?.colorScheme === 'dark' ? 'dark' : 'light');
+    applyTheme(initialTheme);
+
+    $('#btn-quick-theme').onclick = () => {
+      haptic();
+      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      if (curTab === 'home' || curTab === 'res') {
+        showTab();
+      }
+    };
+
+    let me = null;
+    let curTab = 'home';
+    let chartInstance = null;
+    let activeExam = null;
+    let timerInterval = null;
+
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fmtDate = s => s ? s.slice(0, 10) : '';
+
+    function toast(msg, type = 'info') {
+      const t = $('#toast');
+      const iconHtml = type === 'ok' ? icon('check', 16) : (type === 'err' ? icon('x', 16) : icon('sparkles', 16));
+      t.innerHTML = `${iconHtml} <span>${esc(msg)}</span>`;
+      t.className = 'show ' + (type === 'err' ? 'err' : (type === 'ok' ? 'ok' : 'info'));
+      clearTimeout(t._h);
+      t._h = setTimeout(() => t.className = '', 2800);
+    }
+
+    function haptic(type = 'light') {
+      try {
+        if (type === 'selection') tg?.HapticFeedback?.selectionChanged();
+        else if (type === 'success') tg?.HapticFeedback?.notificationOccurred('success');
+        else if (type === 'error') tg?.HapticFeedback?.notificationOccurred('error');
+        else tg?.HapticFeedback?.impactOccurred(type);
+      } catch (e) {}
+    }
+
+    // Confetti effekti a'lo natijalar uchun
+    function triggerConfetti() {
+      const box = $('#confetti-box');
+      if (!box) return;
+      box.innerHTML = '';
+      const colors = ['#3b82f6', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#06b6d4'];
+      for (let i = 0; i < 40; i++) {
+        const p = document.createElement('div');
+        p.className = 'confetti-piece';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        p.style.animationDelay = (Math.random() * 0.8) + 's';
+        p.style.width = (Math.random() * 7 + 6) + 'px';
+        p.style.height = (Math.random() * 12 + 6) + 'px';
+        box.appendChild(p);
+      }
+      setTimeout(() => box.innerHTML = '', 3500);
+    }
+
+    function askConfirm(message) {
+      return new Promise(resolve => {
+        if (tg?.showConfirm) {
+          tg.showConfirm(message, ok => resolve(Boolean(ok)));
+        } else {
+          resolve(window.confirm(message));
+        }
+      });
+    }
+
+    function copyToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function stopExamTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    let isDemoMode = false;
+    let demoAttempts = {};
+
+    const DEMO_QUESTIONS = [
+      { id: 1, position: 1, topic_name: "Algoritmlash", category: "Mutaxassislik", difficulty: "medium", text: "Keltirilgan blok-sxemada A=12 va B=8 bo'lganda, algoritm yakunida S qanday qiymat qabul qiladi?", option_a: "32", option_b: "28", option_c: "24", option_d: "40", answer: "A", explanation: "Shart: 12 > 8 (Ha). S = 12 * 2 + 8 = 24 + 8 = 32 bo'ladi.", image_url: "/uploads/flowchart1.svg", locked: false },
+      { id: 2, position: 2, topic_name: "Kompyuter qurilmalari", category: "Mutaxassislik", difficulty: "medium", text: "Keltirilgan mantiqiy sxemada A=1 va B=0 bo'lganda, chiqishdagi F signali qanday qiymatga ega bo'ladi?", option_a: "F = 1", option_b: "F = 0", option_c: "F = 2", option_d: "Aniqlab bo'lmaydi", answer: "A", explanation: "B=0 bo'lgani uchun NOT(B)=1 bo'ladi. Keyin A=1 va 1 kiritilib AND elementi orqali 1 * 1 = 1 chiqadi.", image_url: "/uploads/logic_circuit1.svg", locked: false },
+      { id: 3, position: 3, topic_name: "Microsoft Excel", category: "Mutaxassislik", difficulty: "easy", text: "Berilgan Excel jadvalida =COUNTIF(B1:B3, '>60') formulasi hisoblanganda natija nima bo'ladi?", option_a: "2", option_b: "3", option_c: "1", option_d: "0", answer: "A", explanation: "B1:B3 kataklarda 60 dan katta qiymatlar ikkita: 85 va 92. Shuning uchun natija 2 bo'ladi.", image_url: "/uploads/excel_table1.svg", locked: false },
+      { id: 4, position: 4, topic_name: "Axborot va axborot jarayonlari", category: "Mutaxassislik", difficulty: "easy", text: "1 Terabayt necha Gigabaytga teng?", option_a: "1000 GB", option_b: "1024 GB", option_c: "1048576 GB", option_d: "512 GB", answer: "B", explanation: "1 TB = 1024 GB (2^10 GB) ga teng.", locked: false },
+      { id: 5, position: 5, topic_name: "Operatsion tizimlar", category: "Mutaxassislik", difficulty: "medium", text: "Linux operatsion tizimida joriy ishchi katalogni ko'rish buyrug'i qaysi?", option_a: "cd", option_b: "ls", option_c: "pwd", option_d: "mkdir", answer: "C", explanation: "pwd (print working directory) joriy katalogni ko'rsatadi.", locked: false },
+      { id: 6, position: 6, topic_name: "Microsoft Word", category: "Mutaxassislik", difficulty: "easy", text: "Matnni ikki tomoni bo'yicha teng tekislash (Justify) klavishlar kombinatsiyasi qaysi?", option_a: "Ctrl + L", option_b: "Ctrl + R", option_c: "Ctrl + J", option_d: "Ctrl + E", answer: "C", explanation: "Ctrl + J matnni satr kengligi bo'yicha ikki tomonga tekislaydi.", locked: false },
+      { id: 7, position: 7, topic_name: "Python dasturlash tili", category: "Mutaxassislik", difficulty: "easy", text: "Python tilida o'zgarmas (immutable) ma'lumotlar turini aniqlang:", option_a: "list", option_b: "dict", option_c: "tuple", option_d: "set", answer: "C", explanation: "tuple (kortej) elementlari yaratilgandan so'ng o'zgartirib bo'lmaydi.", locked: false },
+      { id: 8, position: 8, topic_name: "Python dasturlash tili", category: "Mutaxassislik", difficulty: "medium", text: "s = 'Informatika'; print(s[2:6]) kodi qanday natija beradi?", option_a: "'form'", option_b: "'nfor'", option_c: "'info'", option_d: "'format'", answer: "A", explanation: "2-indeksdan boshlab 6-indeksgacha: 'form'.", locked: false },
+      { id: 9, position: 9, topic_name: "Ma'lumotlar bazasi", category: "Mutaxassislik", difficulty: "easy", text: "SQL tilida jadvaldan ma'lumotlarni saralab tanlab olish operatori qaysi?", option_a: "INSERT", option_b: "UPDATE", option_c: "SELECT", option_d: "ALTER", answer: "C", explanation: "SELECT operatori ma'lumotlarni so'rash uchun ishlatiladi.", locked: false },
+      { id: 10, position: 10, topic_name: "Kompyuter tarmoqlari", category: "Mutaxassislik", difficulty: "medium", text: "OSI modelining 3-qatlami (Tarmoq sathi)da qaysi asosiy protokol ishlaydi?", option_a: "HTTP", option_b: "TCP", option_c: "IP", option_d: "Ethernet", answer: "C", explanation: "IP protokoli tarmoq sathida paketlarni yo'naltirishni ta'minlaydi.", locked: false },
+      { id: 11, position: 11, topic_name: "Kasb standarti", category: "Kasb standarti", difficulty: "medium", text: "Pedagog xodimlar attestatsiyasida Oliy toifaga da'vogar bo'lish uchun minimal natija qancha bo'lishi kerak?", option_a: "71 ball", option_b: "80 ball", option_c: "86 ball va undan yuqori", option_d: "90 ball", answer: "C", explanation: "Amaldagi nizomga ko'ra Oliy toifa uchun 86 ball va undan yuqori to'planishi shart.", locked: false },
+      { id: 12, position: 12, topic_name: "Pedagogik mahorat", category: "Pedagogik mahorat", difficulty: "medium", text: "Blum taksonomiyasining kognitiv sohasidagi yangilangan eng yuqori daraja qaysi?", option_a: "Bilish", option_b: "Tahlil", option_c: "Baholash", option_d: "Yaratish (Ijod qilish)", answer: "D", explanation: "Yangilangan Blum taksonomiyasida eng yuqori bosqich 'Yaratish' (Create) hisoblanadi.", locked: false }
+    ];
+
+    async function api(path, opt = {}) {
+      if (isDemoMode) {
+        return mockApi(path, opt);
+      }
+
+      let currentUid = '';
+      try {
+        const uParams = new URLSearchParams(window.location.search);
+        const qUid = uParams.get('uid') || uParams.get('user_id');
+        if (qUid) {
+          localStorage.setItem('testpro_uid', qUid);
+          currentUid = qUid;
+        } else if (tg?.initDataUnsafe?.user?.id) {
+          currentUid = String(tg.initDataUnsafe.user.id);
+          localStorage.setItem('testpro_uid', currentUid);
+        } else {
+          currentUid = localStorage.getItem('testpro_uid') || '';
+        }
+      } catch (e) {}
+
+      const headers = {
+        'Content-Type': 'application/json',
+        'X-Init-Data': tg?.initData || '',
+        'X-User-Id': currentUid
+      };
+      if (opt.isUpload) delete headers['Content-Type'];
+
+      let apiBase = '/api';
+      if (location.protocol === 'file:') {
+        apiBase = 'http://127.0.0.1:8000/api';
+      } else if (location.port && location.port !== '8000' && (location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        apiBase = 'http://127.0.0.1:8000/api';
+      }
+
+      try {
+        const res = await fetch(apiBase + path, {
+          method: opt.method || 'GET',
+          headers: headers,
+          body: opt.isUpload ? opt.body : (opt.body ? JSON.stringify(opt.body) : undefined)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          if (res.status === 403 && data.detail === 'premium_required') {
+            openPremiumModal();
+            throw new Error('3-savoldan boshlab Premium obuna talab qilinadi.');
+          }
+          const err = new Error(data.detail || data.message || 'Xatolik yuz berdi');
+          err.status = res.status;
+          err.data = data;
+          throw err;
+        }
+        return data;
+      } catch (err) {
+        // Agar serverga ulanish imkoni bo'lmasa va foydalanuvchi brauzerda sinayotgan bo'lsa
+        if (!tg?.initData && (err.name === 'TypeError' || err.message?.includes('fetch'))) {
+          return mockApi(path, opt);
+        }
+        throw err;
+      }
+    }
+
+    function mockApi(path, opt = {}) {
+      if (path === '/me') {
+        return me || { registered: true, id: 7134429212, first_name: "Azizbek", last_name: "Karimov", role: "teacher", premium: true, is_admin: true };
+      }
+      if (path === '/channels/check') {
+        return { required: false, subscribed: true, channels: [] };
+      }
+      if (path === '/dashboard') {
+        // Avtomatik soxta statistika YO'Q - real nol holati
+        return {
+          tests: 0, score: 0, mastery: 0, activity: [], recent: [],
+          global_stats: { total_users: 1, total_questions: DEMO_QUESTIONS.length, total_tests: 0, avg_percent: 0, global_activity: [] }
+        };
+      }
+      if (path === '/register') {
+        if (opt.body) {
+          me = {
+            ...(me || {}),
+            ...opt.body,
+            registered: true,
+            id: me?.id || 7134429212,
+            first_name: opt.body.first_name || me?.first_name || 'Ustoz',
+            last_name: opt.body.last_name || me?.last_name || '',
+            registered_at: new Date().toISOString()
+          };
+        }
+        return { ok: true };
+      }
+      if (path === '/profile/update') {
+        if (opt.body) {
+          me = { ...(me || {}), ...opt.body };
+        }
+        return { ok: true };
+      }
+      if (path === '/tests/active') {
+        return { attempt_id: null };
+      }
+      if (path === '/topics') {
+        return [
+          { id: 1, name: "Algoritmlash va blok-sxemalar", total_questions: 35 },
+          { id: 2, name: "Kompyuter qurilmalari va sxemalar", total_questions: 30 },
+          { id: 3, name: "Microsoft Excel formulalari", total_questions: 35 },
+          { id: 4, name: "Axborot va axborot jarayonlari", total_questions: 25 },
+          { id: 5, name: "Operatsion tizimlar", total_questions: 20 },
+          { id: 6, name: "Microsoft Word", total_questions: 25 },
+          { id: 7, name: "Python dasturlash tili", total_questions: 50 },
+          { id: 8, name: "Ma'lumotlar bazasi (SQL)", total_questions: 25 },
+          { id: 9, name: "Kompyuter tarmoqlari", total_questions: 30 },
+          { id: 10, name: "Axborot xavfsizligi", total_questions: 20 },
+          { id: 11, name: "Kasb standarti va qonunchilik", total_questions: 15 },
+          { id: 12, name: "Pedagogik mahorat va metodika", total_questions: 25 }
+        ];
+      }
+      if (path === '/tests/start') {
+        const attemptId = Date.now();
+        const qs = DEMO_QUESTIONS.map(q => ({ ...q, chosen: null, flagged: 0 }));
+        demoAttempts[attemptId] = {
+          attempt_id: attemptId,
+          title: "Informatika Attestatsiyasi",
+          kind: "attestation",
+          status: "active",
+          remaining_seconds: 7200,
+          deadline_at: new Date(Date.now() + 7200000).toISOString(),
+          questions: qs,
+          premium: true
+        };
+        return { attempt_id: attemptId, total: qs.length, duration_min: 120 };
+      }
+      if (path.startsWith('/tests/') && path.endsWith('/state')) {
+        const id = Number(path.split('/')[2]);
+        if (!demoAttempts[id]) {
+          const qs = DEMO_QUESTIONS.map(q => ({ ...q, chosen: null, flagged: 0 }));
+          demoAttempts[id] = { attempt_id: id, title: "Informatika Attestatsiyasi", kind: "attestation", status: "active", remaining_seconds: 7200, deadline_at: new Date(Date.now() + 7200000).toISOString(), questions: qs, premium: true };
+        }
+        return demoAttempts[id];
+      }
+      if (path.startsWith('/tests/') && path.endsWith('/answer')) {
+        const id = Number(path.split('/')[2]);
+        const att = demoAttempts[id];
+        if (att && opt.body) {
+          const q = att.questions.find(x => x.position === opt.body.position);
+          if (q) {
+            if (opt.body.chosen !== undefined) q.chosen = opt.body.chosen;
+            if (opt.body.flagged !== undefined) q.flagged = opt.body.flagged;
+          }
+        }
+        return { ok: true };
+      }
+      if (path.startsWith('/tests/') && path.endsWith('/finish')) {
+        const id = Number(path.split('/')[2]);
+        const att = demoAttempts[id];
+        let correct = 0, wrong = 0, skipped = 0;
+        if (att) {
+          att.questions.forEach(q => {
+            if (!q.chosen) skipped++;
+            else if (q.chosen === q.answer) correct++;
+            else wrong++;
+          });
+        }
+        const total = (att?.questions?.length) || 12;
+        const percent = Math.round((correct / total) * 100);
+        let grade = "Yetarli ball to'planmadi";
+        if (percent >= 86) grade = "Oliy toifa (86 - 100 ball)";
+        else if (percent >= 71) grade = "1-toifa (71 - 85 ball)";
+        else if (percent >= 56) grade = "2-toifa (56 - 70 ball)";
+        else if (percent >= 46) grade = "Mutaxassis (46 - 55 ball)";
+
+        att.result = {
+          attempt_id: id,
+          title: "Informatika Attestatsiyasi",
+          score: percent,
+          percent: percent,
+          correct: correct,
+          wrong: wrong,
+          skipped: skipped,
+          correct_count: correct,
+          wrong_count: wrong,
+          skipped_count: skipped,
+          total_questions: total,
+          time_spent_seconds: 180,
+          grade: grade,
+          created_at: new Date().toISOString()
+        };
+        att.status = "finished";
+        return { attempt_id: id };
+      }
+      if (path.startsWith('/results/')) {
+        const id = Number(path.split('/')[2]);
+        const att = demoAttempts[id];
+        const resObj = att?.result || { attempt_id: id, title: "Informatika attestatsiyasi", percent: 84, correct: 10, wrong: 2, skipped: 0, correct_count: 10, wrong_count: 2, skipped_count: 0, total_questions: 12, time_spent_seconds: 240, grade: "1-toifa (71 - 85 ball)" };
+        const ansList = (att?.questions || DEMO_QUESTIONS).map(q => ({
+          ...q,
+          is_correct: q.chosen ? (q.chosen === q.answer ? 1 : 0) : 0
+        }));
+        return { result: resObj, answers: ansList, questions: ansList };
+      }
+      if (path === '/results') {
+        // Avtomatik soxta natijalar YO'Q - real foydalanuvchi natijalari
+        return [];
+      }
+      if (path.startsWith('/leaderboard')) {
+        // Avtomatik soxta reyting YO'Q - real foydalanuvchilar reytingi
+        return { list: [], my_rank: null };
+      }
+      if (path === '/plans') {
+        return [
+          { id: 1, audience: "teacher", name: "1 oylik to'liq kurs", days: 30, price: 49000, features: "Attestatsiya testlari, xatolar tahlili, reyting" },
+          { id: 2, audience: "teacher", name: "3 oylik attestatsiya paketi", days: 90, price: 119000, features: "Eng ommabop: 3 oy davomida barcha imkoniyatlar" }
+        ];
+      }
+      return {};
+    }
+
+    function openZoomImage(src) {
+      if (!src) return;
+      const overlay = document.createElement('div');
+      overlay.className = 'image-zoom-overlay';
+      overlay.innerHTML = `
+        <img src="${esc(src)}" alt="Kattalashtirilgan rasm" onclick="event.stopPropagation()">
+        <button style="position:absolute;top:20px;right:20px;background:rgba(255,255,255,0.2);color:#fff;border:none;border-radius:50%;width:38px;height:38px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(4px)" onclick="this.parentElement.remove()">
+          ${icon('x', 20)}
+        </button>
+      `;
+      overlay.onclick = () => overlay.remove();
+      document.body.appendChild(overlay);
+    }
+
+    function clearQuestionImage() {
+      const urlInp = $('#q-img-url');
+      const fileInp = $('#q-img-file');
+      const prev = $('#q-img-preview');
+      if (urlInp) urlInp.value = '';
+      if (fileInp) fileInp.value = '';
+      if (prev) prev.style.display = 'none';
+    }
+
+    const loading = () => { app.innerHTML = '<div class="loader"><div class="spin"></div></div>'; };
+    const modalLoading = (title = 'Yuklanmoqda...') => {
+      openModal(`
+        <div class="modal-sheet-handle"></div>
+        <div class="modal-header">
+          <b style="font-size:16px">${esc(title)}</b>
+          <button class="modal-close" onclick="closeModal()">${icon('x', 16)}</button>
+        </div>
+        <div class="modal-loader"><div class="spin"></div></div>
+      `);
+    };
+
+    const initials = (name) => esc((name || '?').trim()[0]?.toUpperCase() || '?');
+    const avatar = (u, cls = '') => `<div class="av ${cls}">${u?.photo ? `<img src="${esc(u.photo)}">` : initials(u?.first_name)}</div>`;
+
+    const ICONS = {
+      home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+      tests: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/>',
+      rank: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+      res: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+      prof: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+      award: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+      clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+      check: '<polyline points="20 6 9 17 4 12"/>',
+      x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+      flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
+      arrowLeft: '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
+      arrowRight: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+      chevronR: '<polyline points="9 18 15 12 9 6"/>',
+      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+      creditCard: '<rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>',
+      copy: '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+      upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+      users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+      bookOpen: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+      fileText: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+      plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+      sparkles: '<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>',
+      target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+      flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+      search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>'
+    };
+
+    function icon(name, size = 18, cls = '') {
+      const p = ICONS[name] || '';
+      return `<svg class="icon ${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+    }
+
+    function onGlobalSearch(query) {
+      const q = (query || '').trim().toLowerCase();
+      if (!q) return;
+      if (curTab !== 'tests') {
+        curTab = 'tests';
+        showTab().then(() => {
+          const inp = $('#topic-search');
+          if (inp) {
+            inp.value = query;
+            inp.dispatchEvent(new Event('input'));
+          }
+        });
+      } else {
+        const inp = $('#topic-search');
+        if (inp) {
+          inp.value = query;
+          inp.dispatchEvent(new Event('input'));
+        }
+      }
+    }
+
+    const TABS = [
+      ['home', 'Dashboard'],
+      ['tests', 'Testlar'],
+      ['rank', 'Reyting'],
+      ['res', 'Natijalar'],
+      ['prof', 'Profil']
+    ];
+
+    function drawNav() {
+      const n = $('#nav');
+      if (n) {
+        n.style.display = 'flex';
+        n.innerHTML = TABS.map(([k, l]) => `
+          <button class="${curTab === k ? 'on' : ''}" data-t="${k}">
+            ${icon(k, 20)}
+            <span>${l}</span>
+          </button>
+        `).join('');
+        n.querySelectorAll('button').forEach(b => {
+          b.onclick = () => {
+            haptic('selection');
+            stopExamTimer();
+            curTab = b.dataset.t;
+            showTab();
+          };
+        });
+      }
+    }
+
+    // ----------------- BOOTSTRAP -----------------
+    async function boot() {
+      try {
+        me = await api('/me');
+      } catch (e) {
+        // Lokal brauzer sinovi uchun qulay rejim
+        if (!tg?.initData) {
+          app.innerHTML = `
+            <div class="card" style="text-align:center;padding:36px 18px;margin-top:20px">
+              <div style="width:56px;height:56px;border-radius:var(--radius-full);background:var(--primary-subtle);color:var(--primary);display:grid;place-items:center;margin:0 auto 16px">
+                ${icon('shield', 28)}
+              </div>
+              <h2 style="justify-content:center;margin-bottom:8px">TestPro Mini App</h2>
+              <p class="muted" style="margin-bottom:18px">Mini App to‘liq imkoniyatlari Telegram orqali ochilganda ishlaydi.</p>
+              <button class="btn" id="btn-demo-mode" style="margin-bottom:10px">
+                ${icon('sparkles', 16)} Demo / Ko‘rgazma rejimi
+              </button>
+              <p class="muted" style="font-size:11.5px">Telegram bot: @BotFather orqali menyu tugmasini bosing</p>
+            </div>`;
+          $('#btn-demo-mode').onclick = () => {
+            isDemoMode = true;
+            me = {
+              registered: true,
+              blocked: false,
+              id: 7134429212,
+              first_name: "Azizbek",
+              last_name: "Karimov",
+              username: "aziz_teacher",
+              role: "teacher",
+              phone: "+998 90 123 45 67",
+              region: "Toshkent shahri",
+              district: "Chilonzor tumani",
+              school: "18-sonli umumta'lim maktabi",
+              category_grade: "1-toifa",
+              subject: "Informatika",
+              premium: true,
+              is_admin: true,
+              registered_at: "2026-01-15T10:00:00",
+              premium_until: "2026-12-31T23:59:59"
+            };
+            drawNav();
+            showTab();
+          };
+          return;
+        }
+
+        app.innerHTML = `
+          <div class="card" style="text-align:center;padding:36px 18px">
+            <div style="color:var(--danger);margin-bottom:14px">${icon('x', 36)}</div>
+            <h2 style="justify-content:center;margin-bottom:6px">Ulanib bo‘lmadi</h2>
+            <p class="muted" style="margin-bottom:16px">${esc(e.message)}</p>
+            <p class="muted" style="font-size:12px">Iltimos, Mini App'ni rasmiy Telegram bot orqali oching.</p>
+          </div>`;
+        return;
+      }
+
+      me.photo = tg?.initDataUnsafe?.user?.photo_url || '';
+
+      if (!me.registered) return registerView();
+      if (me.blocked) {
+        app.innerHTML = `
+          <div class="card" style="text-align:center;padding:44px 20px">
+            <div style="color:var(--danger);margin-bottom:14px">${icon('shield', 40)}</div>
+            <h2 style="justify-content:center;margin-bottom:6px">Hisob bloklangan</h2>
+            <p class="muted">Ushbu akkaunt ma’muriyat tomonidan cheklangan.</p>
+          </div>`;
+        return;
+      }
+
+      await checkMandatoryChannels();
+      drawNav();
+      showTab();
+    }
+
+    // ----------------- REGISTRATION -----------------
+    function registerView() {
+      let selectedRole = 'teacher';
+      const tgUser = tg?.initDataUnsafe?.user || {};
+      const defFn = me?.first_name || tgUser.first_name || '';
+      const defLn = me?.last_name || tgUser.last_name || '';
+
+      app.innerHTML = `
+        <div class="card" style="padding:26px 20px;max-width:640px;margin:16px auto;border-radius:var(--radius-lg);box-shadow:var(--shadow-md);border:1px solid var(--border)">
+          <div style="text-align:center;margin-bottom:20px">
+            <div class="badge active" style="margin-bottom:10px">${icon('sparkles', 13)} TestPro · Attestatsiya Platformasi</div>
+            <h1 style="font-size:24px;margin-bottom:6px">Ro‘yxatdan o‘tish</h1>
+            <p class="muted" style="font-size:13.5px">Informatika fani o‘qituvchilari attestatsiyasi va rasmiy test tizimi</p>
+          </div>
+
+          <label style="margin-bottom:8px">Yo‘nalishingizni tanlang:</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+            <div class="card" id="reg-role-teacher" style="margin:0;cursor:pointer;padding:12px;border:2px solid var(--primary);background:var(--primary-subtle);transition:all 0.15s ease">
+              <div style="display:flex;align-items:center;gap:10px">
+                <div style="color:var(--primary)">${icon('bookOpen', 22)}</div>
+                <div>
+                  <b style="font-size:13.5px;display:block">O‘qituvchi</b>
+                  <span class="muted" style="font-size:11px">Pedagoglar attestatsiyasi</span>
+                </div>
+              </div>
+            </div>
+            <div class="card" id="reg-role-student" style="margin:0;cursor:pointer;padding:12px;border:2px solid var(--border);transition:all 0.15s ease">
+              <div style="display:flex;align-items:center;gap:10px">
+                <div style="color:var(--text-muted)">${icon('users', 22)}</div>
+                <div>
+                  <b style="font-size:13.5px;display:block">O‘quvchi / Talaba</b>
+                  <span class="muted" style="font-size:11px">Bilim sinovi & tanlovlar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label>Ism *</label>
+              <input type="text" id="reg-fn" value="${esc(defFn)}" placeholder="Ismingizni kiriting" required>
+            </div>
+            <div>
+              <label>Familiya *</label>
+              <input type="text" id="reg-ln" value="${esc(defLn)}" placeholder="Familiyangizni kiriting" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label>Telefon raqam *</label>
+              <input type="tel" id="reg-phone" placeholder="+998 90 123 45 67" value="+998" required>
+            </div>
+            <div>
+              <label>Toifa / Maqom</label>
+              <select id="reg-category">
+                <option value="Mutaxassis" selected>Mutaxassis (Toifasiz)</option>
+                <option value="2-toifa">2-toifa</option>
+                <option value="1-toifa">1-toifa</option>
+                <option value="Oliy toifa">Oliy toifa</option>
+                <option value="Talaba">Talaba / Bitiruvchi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label>Viloyat / Hudud *</label>
+              <select id="reg-region" required>
+                <option value="">-- Viloyatni tanlang --</option>
+                <option value="Toshkent shahri">Toshkent shahri</option>
+                <option value="Toshkent viloyati">Toshkent viloyati</option>
+                <option value="Samarqand viloyati">Samarqand viloyati</option>
+                <option value="Farg'ona viloyati">Farg'ona viloyati</option>
+                <option value="Andijon viloyati">Andijon viloyati</option>
+                <option value="Namangan viloyati">Namangan viloyati</option>
+                <option value="Buxoro viloyati">Buxoro viloyati</option>
+                <option value="Qashqadaryo viloyati">Qashqadaryo viloyati</option>
+                <option value="Surxondaryo viloyati">Surxondaryo viloyati</option>
+                <option value="Xorazm viloyati">Xorazm viloyati</option>
+                <option value="Navoiy viloyati">Navoiy viloyati</option>
+                <option value="Jizzax viloyati">Jizzax viloyati</option>
+                <option value="Sirdaryo viloyati">Sirdaryo viloyati</option>
+                <option value="Qoraqalpog'iston Respublikasi">Qoraqalpog'iston Respublikasi</option>
+              </select>
+            </div>
+            <div>
+              <label>Tuman / Shahar *</label>
+              <input type="text" id="reg-district" placeholder="Masalan: Chilonzor tumani" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label>Maktab / Ta‘lim muassasasi *</label>
+              <input type="text" id="reg-school" placeholder="Masalan: 24-umumta‘lim maktabi" required>
+            </div>
+            <div>
+              <label>Fan yo‘nalishi</label>
+              <input type="text" id="reg-subject" value="Informatika va axborot texnologiyalari" readonly style="background:var(--surface-subtle)">
+            </div>
+          </div>
+
+          <button class="btn" id="btn-submit-reg" style="margin-top:12px;font-size:15px;padding:14px">
+            Ro‘yxatdan o‘tish va Boshlash ${icon('arrowRight', 18)}
+          </button>
+        </div>
+      `;
+
+      const tBtn = $('#reg-role-teacher');
+      const sBtn = $('#reg-role-student');
+      tBtn.onclick = () => {
+        haptic('selection');
+        selectedRole = 'teacher';
+        tBtn.style.borderColor = 'var(--primary)';
+        tBtn.style.background = 'var(--primary-subtle)';
+        sBtn.style.borderColor = 'var(--border)';
+        sBtn.style.background = 'var(--surface)';
+      };
+      sBtn.onclick = () => {
+        haptic('selection');
+        selectedRole = 'student';
+        sBtn.style.borderColor = 'var(--primary)';
+        sBtn.style.background = 'var(--primary-subtle)';
+        tBtn.style.borderColor = 'var(--border)';
+        tBtn.style.background = 'var(--surface)';
+      };
+
+      $('#btn-submit-reg').onclick = async () => {
+        const fn = $('#reg-fn').value.trim();
+        const ln = $('#reg-ln').value.trim();
+        const phone = $('#reg-phone').value.trim();
+        const region = $('#reg-region').value;
+        const district = $('#reg-district').value.trim();
+        const school = $('#reg-school').value.trim();
+        const category_grade = $('#reg-category').value;
+        const subject = $('#reg-subject').value.trim();
+
+        if (!fn || !ln) return toast('Ism va familiyangizni kiriting', 'err');
+        if (!phone || phone.length < 9) return toast('Telefon raqamingizni to‘liq kiriting', 'err');
+        if (!region) return toast('Viloyatni tanlang', 'err');
+        if (!district) return toast('Tuman / shaharni kiriting', 'err');
+        if (!school) return toast('Ta‘lim muassasangizni kiriting', 'err');
+
+        const btn = $('#btn-submit-reg');
+        btn.disabled = true;
+        btn.textContent = 'Ro‘yxatdan o‘tilmoqda...';
+
+        try {
+          await api('/register', {
+            method: 'POST',
+            body: {
+              role: selectedRole,
+              first_name: fn,
+              last_name: ln,
+              phone: phone,
+              region: region,
+              district: district,
+              school: school,
+              category_grade: category_grade,
+              subject: subject
+            }
+          });
+          haptic('success');
+          toast('Muvaffaqiyatli ro‘yxatdan o‘tdingiz!', 'ok');
+          loading();
+          boot();
+        } catch (e) {
+          toast(e.message, 'err');
+          btn.disabled = false;
+          btn.textContent = 'Ro‘yxatdan o‘tish va Boshlash';
+        }
+      };
+    }
+
+    // ----------------- TAB ROUTING -----------------
+    let chartsList = [];
+    function clearCharts() {
+      chartsList.forEach(c => {
+        try { c.destroy(); } catch (e) {}
+      });
+      chartsList = [];
+    }
+
+    async function showTab() {
+      stopExamTimer();
+      drawNav();
+      loading();
+      clearCharts();
+
+      // Top Header user badge
+      const headerUserBadge = $('#header-user-badge');
+      if (headerUserBadge && me) {
+        headerUserBadge.innerHTML = `
+          <div style="display:flex;align-items:center;gap:6px;cursor:pointer" onclick="curTab='prof';showTab()" title="Profil">
+            ${avatar(me, 'sm')}
+            <span class="badge ${me.premium ? 'gold' : ''}" style="font-size:11px">
+              ${me.premium ? '★ Premium' : 'Standart'}
+            </span>
+          </div>
+        `;
+      }
+
+      try {
+        switch (curTab) {
+          case 'home': await renderHome(); break;
+          case 'tests': await renderTests(); break;
+          case 'rank': await renderLeaderboard(); break;
+          case 'res': await renderResults(); break;
+          case 'prof': await renderProfile(); break;
+        }
+      } catch (e) {
+        toast(e.message, 'err');
+        app.innerHTML = `
+          <div class="card muted" style="text-align:center;padding:36px 18px">
+            <div style="margin-bottom:8px">${icon('target', 32)}</div>
+            <p>Ma’lumotni yuklab bo‘lmadi.</p>
+            <button class="btn sm ghost" style="margin:12px auto 0" onclick="showTab()">Qayta urinish</button>
+          </div>`;
+      }
+    }
+
+    // ----------------- 1. BOSH SAHIFA (SMARTNURSE SAAS DASHBOARD) -----------------
+    async function renderHome() {
+      let d = { tests: 0, score: 0, mastery: 0, activity: [], recent: [], global_stats: { total_users: 0, total_questions: 0, total_tests: 0, avg_percent: 0, global_activity: [] } };
+      let activeTest = null;
+
+      try {
+        const [dashRes, activeRes] = await Promise.all([
+          api('/dashboard').catch(() => d),
+          api('/tests/active').catch(() => null)
+        ]);
+        d = dashRes || d;
+        activeTest = activeRes;
+      } catch (e) {}
+
+      const gs = d.global_stats || { total_users: 0, total_questions: 0, total_tests: 0, avg_percent: 0, global_activity: [] };
+
+      let activeBanner = '';
+      if (activeTest && activeTest.attempt_id) {
+        activeBanner = `
+          <div class="card alert" style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;border:1.5px solid var(--primary)">
+            <div>
+              <b style="color:var(--primary);display:flex;align-items:center;gap:6px;font-size:14px">
+                ${icon('clock', 16)} Faol imtihon davom etmoqda
+              </b>
+              <div class="muted" style="font-size:12px;margin-top:3px">${esc(activeTest.title)}</div>
+            </div>
+            <button class="btn sm" id="btn-resume-home" style="flex:none">Davom etish</button>
+          </div>
+        `;
+      }
+
+      app.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+          <div>
+            <h1 style="font-size:22px;letter-spacing:-0.02em;margin:0">Dashboard Overview</h1>
+            <p class="muted" style="font-size:13px;margin:3px 0 0">Informatika fani attestatsiya platformasi monitoringi</p>
+          </div>
+          <button class="btn sm" onclick="startExamFlow('attestation')" style="font-weight:700">
+            ${icon('sparkles', 14)} Imtihon topshirish
+          </button>
+        </div>
+
+        ${activeBanner}
+
+        <!-- 4 SMARTNURSE OVERVIEW METRIC CARDS (REAL DATABASE STATS) -->
+        <div class="metric-grid-4">
+          <!-- CARD 1: USERS -->
+          <div class="metric-card">
+            <div class="metric-top">
+              <div class="metric-icon-wrap" style="background:var(--primary-subtle);color:var(--primary)">
+                ${icon('users', 22)}
+              </div>
+              <span class="metric-badge" style="background:var(--primary-subtle);color:var(--primary)">
+                ${icon('sparkles', 11)} Real
+              </span>
+            </div>
+            <div class="metric-num">${gs.total_users ?? 0}</div>
+            <div class="metric-label">Jami Foydalanuvchilar</div>
+          </div>
+
+          <!-- CARD 2: QUESTIONS -->
+          <div class="metric-card">
+            <div class="metric-top">
+              <div class="metric-icon-wrap" style="background:rgba(139, 92, 246, 0.12);color:#8b5cf6">
+                ${icon('fileText', 22)}
+              </div>
+              <span class="metric-badge" style="background:rgba(139, 92, 246, 0.12);color:#8b5cf6">
+                18 ta mavzu
+              </span>
+            </div>
+            <div class="metric-num">${gs.total_questions ?? 0}</div>
+            <div class="metric-label">Savollar Bazasi</div>
+          </div>
+
+          <!-- CARD 3: QUIZZES / ATTEMPTS -->
+          <div class="metric-card">
+            <div class="metric-top">
+              <div class="metric-icon-wrap" style="background:rgba(16, 185, 129, 0.12);color:#10b981">
+                ${icon('target', 22)}
+              </div>
+              <span class="metric-badge" style="background:rgba(16, 185, 129, 0.12);color:#10b981">
+                Sizda: ${d.tests || 0} ta
+              </span>
+            </div>
+            <div class="metric-num">${gs.total_tests ?? 0}</div>
+            <div class="metric-label">Topshirilgan Testlar</div>
+          </div>
+
+          <!-- CARD 4: AVERAGE SCORE -->
+          <div class="metric-card">
+            <div class="metric-top">
+              <div class="metric-icon-wrap" style="background:var(--gold-subtle);color:var(--gold)">
+                ${icon('award', 22)}
+              </div>
+              <span class="metric-badge" style="background:var(--gold-subtle);color:var(--gold)">
+                Sizda: ${d.mastery || 0}%
+              </span>
+            </div>
+            <div class="metric-num">${gs.avg_percent ?? 0}%</div>
+            <div class="metric-label">O‘rtacha O‘zlashtirish</div>
+          </div>
+        </div>
+
+        <!-- DUAL CHARTS GRID (SMARTNURSE USER GROWTH & PERFORMANCE) -->
+        <div class="charts-dual-grid">
+          <div class="card" style="margin-bottom:0">
+            <h3>
+              <span>Haftalik Faollik Grafigi</span>
+              <span class="muted" style="font-size:11.5px">So‘nggi 7 kun</span>
+            </h3>
+            <canvas id="chart-growth" style="max-height:210px"></canvas>
+          </div>
+          <div class="card" style="margin-bottom:0">
+            <h3>
+              <span>O‘zlashtirish Dinamikasi</span>
+              <span class="muted" style="font-size:11.5px">Natijalar foizda</span>
+            </h3>
+            <canvas id="chart-mastery" style="max-height:210px"></canvas>
+          </div>
+        </div>
+
+        <!-- ATTESTATION CTA BANNER -->
+        <div class="attest-card" style="margin-top:16px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+            <div>
+              <span class="badge gold" style="margin-bottom:6px">RASMIY FORMAT</span>
+              <b style="font-size:17px;display:block;color:var(--text)">Davlat Attestatsiyasi Imtihoni</b>
+              <div class="muted" style="font-size:12.5px;margin-top:3px">
+                50 ta savol · 120 daqiqa · Mutaxassislik, Kasbiy & Pedagogik qism
+              </div>
+            </div>
+            <div style="width:42px;height:42px;border-radius:var(--radius-sm);background:var(--primary-subtle);color:var(--primary);display:grid;place-items:center;flex-shrink:0">
+              ${icon('award', 24)}
+            </div>
+          </div>
+          <button class="btn" id="btn-start-attest">
+            Imtihonni boshlash ${icon('arrowRight', 16)}
+          </button>
+        </div>
+
+        <!-- SMART TABLE: RECENT QUIZZES -->
+        <div class="card" style="margin-top:16px;padding:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <h3 style="margin-bottom:0">So‘nggi Topshirilgan Sinovlar</h3>
+            <button class="btn sm ghost" onclick="curTab='res';showTab()">Barchasini ko‘rish</button>
+          </div>
+
+          <div class="smart-table-wrap">
+            <table class="smart-table">
+              <thead>
+                <tr>
+                  <th>Test Nomi</th>
+                  <th>Toifa / Daraja</th>
+                  <th>Natija</th>
+                  <th>Ball</th>
+                  <th>Sana</th>
+                  <th style="text-align:right">Amallar</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${d.recent && d.recent.length ? d.recent.map(r => `
+                  <tr>
+                    <td>
+                      <b style="font-size:13.5px;color:var(--text);display:block">${esc(r.title || 'Informatika attestatsiya testi')}</b>
+                      <span class="muted" style="font-size:11px">#${r.attempt_id}</span>
+                    </td>
+                    <td>
+                      <span class="badge ${r.percent >= 86 ? 'gold' : (r.percent >= 56 ? 'success' : 'danger')}">
+                        ${esc(r.grade || 'Attestatsiya')}
+                      </span>
+                    </td>
+                    <td>
+                      <span style="color:var(--success);font-weight:700">${r.correct} to‘g‘ri</span> /
+                      <span style="color:var(--danger)">${r.wrong} xato</span>
+                    </td>
+                    <td>
+                      <b style="font-size:14px;color:var(--text)">${r.percent}%</b>
+                    </td>
+                    <td class="muted" style="font-size:12px">
+                      ${fmtDate(r.created_at)}
+                    </td>
+                    <td style="text-align:right">
+                      <button class="btn sm ghost" style="padding:4px 10px;font-size:11.5px" onclick="viewResultDetail(${r.attempt_id})">
+                        Tahlil
+                      </button>
+                    </td>
+                  </tr>
+                `).join('') : `
+                  <tr>
+                    <td colspan="6" style="text-align:center;padding:28px 12px;color:var(--text-muted)">
+                      Hozircha testlar topshirilmagan. Yuqoridagi tugma orqali birinchi attestatsiya sinovini boshlang!
+                    </td>
+                  </tr>
+                `}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      if ($('#btn-resume-home')) {
+        $('#btn-resume-home').onclick = () => loadExam(activeTest.attempt_id);
+      }
+      $('#btn-start-attest').onclick = () => startExamFlow('attestation');
+
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      const gAct = (gs.global_activity && gs.global_activity.length) ? gs.global_activity : (d.activity || []);
+      const actLabels = gAct.length ? gAct.map(a => a.d) : ['Dush', 'Sesh', 'Chor', 'Pay', 'Jum', 'Shan', 'Yak'];
+      const actData = gAct.length ? gAct.map(a => a.n) : [0, 0, 0, 0, 0, 0, 0];
+
+      // 1. Activity Bar Chart
+      const chartGrowthEl = $('#chart-growth');
+      if (chartGrowthEl) {
+        const c1 = new Chart(chartGrowthEl, {
+          type: 'bar',
+          data: {
+            labels: actLabels,
+            datasets: [{
+              label: 'Testlar soni',
+              data: actData,
+              backgroundColor: isDark ? '#3b82f6' : '#2563eb',
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, ticks: { precision: 0, color: isDark ? '#94a3b8' : '#64748b' }, grid: { color: isDark ? 'rgba(255,255,255,0.06)' : '#e2e8f0' } },
+              x: { ticks: { color: isDark ? '#94a3b8' : '#64748b' }, grid: { display: false } }
+            }
+          }
+        });
+        chartsList.push(c1);
+      }
+
+      // 2. Mastery / Score Progression Line Chart
+      const chartMasteryEl = $('#chart-mastery');
+      if (chartMasteryEl) {
+        const recentScores = (d.recent && d.recent.length) ? [...d.recent].reverse().map(x => x.percent) : [0];
+        const recentLabels = (d.recent && d.recent.length) ? [...d.recent].reverse().map(x => fmtDate(x.created_at).slice(5)) : ['Sinov'];
+
+        const c2 = new Chart(chartMasteryEl, {
+          type: 'line',
+          data: {
+            labels: recentLabels,
+            datasets: [{
+              label: 'Ball foizi',
+              data: recentScores,
+              borderColor: isDark ? '#10b981' : '#059669',
+              backgroundColor: isDark ? 'rgba(16,185,129,0.12)' : 'rgba(5,150,105,0.08)',
+              fill: true,
+              tension: 0.35,
+              pointRadius: 4.5,
+              pointBackgroundColor: isDark ? '#10b981' : '#059669'
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { min: 0, max: 100, ticks: { callback: v => v + '%', color: isDark ? '#94a3b8' : '#64748b' }, grid: { color: isDark ? 'rgba(255,255,255,0.06)' : '#e2e8f0' } },
+              x: { ticks: { color: isDark ? '#94a3b8' : '#64748b' }, grid: { display: false } }
+            }
+          }
+        });
+        chartsList.push(c2);
+      }
+    }
+
+    // ----------------- 2. TESTLAR BO'LIMI -----------------
+    async function renderTests() {
+      let topics = [];
+      try {
+        topics = await api('/topics');
+      } catch (e) {
+        topics = [];
+      }
+
+      app.innerHTML = `
+        <div class="attest-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <div>
+              <span class="badge gold" style="margin-bottom:4px">TO‘LIQ SIMULYATSIYA</span>
+              <b style="font-size:16.5px;display:block">50 Savollik Davlat Attestatsiyasi</b>
+              <div class="muted" style="font-size:12px;margin-top:2px">Barcha mavzular aralash · 120 daqiqa vaqt limiti</div>
+            </div>
+            <div style="color:var(--primary);background:var(--primary-subtle);width:40px;height:40px;border-radius:10px;display:grid;place-items:center">
+              ${icon('award', 24)}
+            </div>
+          </div>
+          <button class="btn" onclick="startExamFlow('attestation')">
+            Attestatsiya sinovini boshlash ${icon('arrowRight', 16)}
+          </button>
+        </div>
+
+        <h2>
+          <span>Mavzulashtirilgan testlar</span>
+          <span class="badge">${topics.length} ta mavzu</span>
+        </h2>
+
+        <div style="position:relative;margin-bottom:12px">
+          <input type="text" id="topic-search" placeholder="Mavzular bo‘yicha qidirish..." style="padding-left:38px;margin-bottom:0">
+          <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted)">${icon('search', 16)}</span>
+        </div>
+
+        <div id="topics-list" style="display:flex;flex-direction:column;gap:9px">
+          ${topics.map(t => `
+            <div class="card topic-item" style="margin:0;cursor:pointer;padding:14px" data-id="${t.id}" data-name="${esc(t.name)}" data-total="${t.total_questions}">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div style="display:flex;gap:12px;align-items:center;min-width:0">
+                  <div style="width:38px;height:38px;border-radius:10px;background:var(--primary-subtle);color:var(--primary);display:grid;place-items:center;flex-shrink:0">
+                    ${icon('fileText', 18)}
+                  </div>
+                  <div style="min-width:0">
+                    <b style="font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.name)}</b>
+                    <span class="muted" style="font-size:12px">${t.total_questions} ta rasmiy savol</span>
+                  </div>
+                </div>
+                ${icon('chevronR', 16, 'muted')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      const searchInput = $('#topic-search');
+      if (searchInput) {
+        searchInput.oninput = (e) => {
+          const val = e.target.value.toLowerCase().trim();
+          $$('.topic-item').forEach(el => {
+            const name = (el.dataset.name || '').toLowerCase();
+            el.style.display = name.includes(val) ? '' : 'none';
+          });
+        };
+      }
+
+      $$('.topic-item').forEach(el => {
+        el.onclick = () => {
+          openTopicModal(Number(el.dataset.id), el.dataset.name, Number(el.dataset.total));
+        };
+      });
+    }
+
+    function openTopicModal(topicId, topicName, totalQuestions) {
+      haptic();
+      openModal(`
+        <div class="modal-sheet-handle"></div>
+        <div class="modal-header">
+          <b style="font-size:16px">${esc(topicName)}</b>
+          <button class="modal-close" onclick="closeModal()">${icon('x', 16)}</button>
+        </div>
+        <p class="muted" style="margin-bottom:16px">
+          Ushbu mavzu bo‘yicha bazada jami <b>${totalQuestions} ta</b> savol mavjud. Sinov turini tanlang:
+        </p>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <button class="btn" onclick="startExamFlow('topic', ${topicId}, 15)">
+            15 ta tezkor savol (15 daqiqa)
+          </button>
+          <button class="btn ghost" onclick="startExamFlow('topic', ${topicId}, 30)">
+            30 ta chuqurlashtirilgan savol (30 daqiqa)
+          </button>
+        </div>
+      `);
+    }
+
+    async function startExamFlow(type, topicId = null, count = 50) {
+      closeModal();
+      loading();
+      try {
+        const body = { type, count };
+        if (topicId) body.topic_id = topicId;
+
+        const res = await api('/tests/start', { method: 'POST', body });
+        loadExam(res.attempt_id);
+      } catch (e) {
+        toast(e.message, 'err');
+        showTab();
+      }
+    }
+
+    // ----------------- 3. IMTIHON INTERFEYSI (CORE) -----------------
+    async function loadExam(attemptId) {
+      loading();
+      try {
+        const data = await api(`/tests/${attemptId}/state`);
+        activeExam = data;
+        renderExamUI();
+      } catch (e) {
+        toast(e.message, 'err');
+        showTab();
+      }
+    }
+
+    function renderExamUI() {
+      const navEl = $('#nav');
+      if (navEl) {
+        navEl.hidden = true;
+        navEl.style.display = 'none';
+      }
+
+      const qIndex = activeExam.currentIndex || 0;
+      const q = activeExam.questions[qIndex];
+      const total = activeExam.questions.length;
+      const answeredCount = activeExam.questions.filter(x => x.chosen).length;
+      const progressPercent = total ? Math.round(((qIndex + 1) / total) * 100) : 0;
+
+      if (!q) {
+        app.innerHTML = `
+          <div class="card muted" style="text-align:center;padding:36px 18px">
+            <p>Savollarni yuklab bo‘lmadi.</p>
+            <button class="btn sm" onclick="showTab()">Bosh sahifaga qaytish</button>
+          </div>
+        `;
+        return;
+      }
+
+      let questionHtml = '';
+      if (q.locked) {
+        questionHtml = `
+          <div class="card" style="text-align:center;padding:36px 18px;margin-bottom:14px;border:1.5px solid var(--gold-border)">
+            <div style="color:var(--gold);margin-bottom:12px">${icon('sparkles', 40)}</div>
+            <b style="font-size:17px;display:block;margin-bottom:8px">Premium Savol</b>
+            <p class="muted" style="font-size:13px;margin-bottom:18px;line-height:1.5">
+              Dastlabki 2 ta sinov savolidan so‘ng to‘liq 50 savollik testlarni yechish uchun TestPro Premium obunani faollashtiring.
+            </p>
+            <button class="btn gold" onclick="openPremiumModal()">
+              ${icon('sparkles', 16)} Premium faollashtirish
+            </button>
+          </div>
+        `;
+      } else {
+        questionHtml = `
+          <div class="card" style="margin-bottom:14px">
+            <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap">
+              <span class="badge active">${esc(q.topic_name || 'Informatika')}</span>
+              <span class="badge">${q.difficulty === 'easy' ? 'Oson' : (q.difficulty === 'hard' ? 'Murakkab' : 'O‘rta')}</span>
+              <span class="badge">${esc(q.category || 'Mutaxassislik')}</span>
+              ${q.image_url ? `<span class="badge gold">${icon('sparkles', 12)} Rasmli savol</span>` : ''}
+            </div>
+            <div style="font-size:15px;font-weight:600;line-height:1.55;margin-bottom:14px;white-space:pre-wrap;color:var(--text);user-select:text">
+              ${esc(q.text)}
+            </div>
+
+            ${q.image_url ? `
+              <div class="q-img-wrap">
+                <img src="${esc(q.image_url)}" alt="Savol rasmi" onclick="openZoomImage('${esc(q.image_url)}')">
+                <div class="muted" style="font-size:11px;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:4px">
+                  ${icon('search', 13)} Rasmni to‘liq hajmda ko‘rish uchun bosing
+                </div>
+              </div>
+            ` : ''}
+
+            <div id="options-box">
+              ${['A', 'B', 'C', 'D'].map(opt => {
+                const optText = q['option_' + opt.toLowerCase()];
+                if (!optText) return '';
+                const isSelected = q.chosen === opt;
+                return `
+                  <div class="opt-card ${isSelected ? 'selected' : ''}" onclick="selectAnswer('${opt}')">
+                    <div class="opt-letter">${opt}</div>
+                    <div class="opt-text">${esc(optText)}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      app.innerHTML = `
+        <div class="exam-progress-bar">
+          <div class="exam-progress-fill" style="width:${progressPercent}%"></div>
+        </div>
+
+        <div class="exam-header">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <div>
+              <b style="font-size:14.5px">Savol ${q.position} / ${total}</b>
+              <div class="muted" style="font-size:11px">${answeredCount} ta javob berildi</div>
+            </div>
+            <div class="exam-timer ${activeExam.remaining_seconds < 300 ? 'urgent' : ''}" id="exam-timer">
+              ${icon('clock', 15)}
+              <span id="timer-str">${formatSeconds(activeExam.remaining_seconds)}</span>
+            </div>
+          </div>
+
+          <div class="palette" id="palette-strip">
+            ${activeExam.questions.map((item, idx) => `
+              <button class="pal-btn ${idx === qIndex ? 'active' : ''} ${item.chosen ? 'answered' : ''} ${item.flagged ? 'flagged' : ''}"
+                      onclick="jumpQuestion(${idx})">
+                ${item.position}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        ${questionHtml}
+
+        <div style="display:flex;gap:8px;margin-bottom:12px">
+          <button class="btn ghost sm" style="flex:1" onclick="prevQuestion()" ${qIndex === 0 ? 'disabled' : ''}>
+            ${icon('arrowLeft', 14)} Oldingi
+          </button>
+          <button class="btn sm ${q.flagged ? '' : 'ghost'}" style="flex:1;${q.flagged ? 'background:var(--warning);color:#fff' : ''}" onclick="toggleFlag()" ${q.locked ? 'disabled' : ''}>
+            ${icon('flag', 14)} ${q.flagged ? 'Belgilangan' : 'Belgilash'}
+          </button>
+          <button class="btn ghost sm" style="flex:1" onclick="nextQuestion()" ${qIndex === total - 1 ? 'disabled' : ''}>
+            Keyingi ${icon('arrowRight', 14)}
+          </button>
+        </div>
+
+        <button class="btn danger" onclick="confirmFinishExam()">
+          Imtihonni yakunlash (${answeredCount}/${total})
+        </button>
+      `;
+
+      const activePalBtn = $('#palette-strip .pal-btn.active');
+      if (activePalBtn) activePalBtn.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+
+      stopExamTimer();
+      const rawDl = activeExam.deadline_at || '';
+      const isoDl = rawDl.replace(' ', 'T') + (rawDl && !rawDl.endsWith('Z') ? 'Z' : '');
+      const deadlineDate = rawDl ? new Date(isoDl).getTime() : (Date.now() + (activeExam.remaining_seconds || 7200) * 1000);
+
+      timerInterval = setInterval(() => {
+        if (!activeExam) {
+          stopExamTimer();
+          return;
+        }
+        const diffSec = Math.max(0, Math.floor((deadlineDate - Date.now()) / 1000));
+        activeExam.remaining_seconds = diffSec;
+
+        const tElem = $('#timer-str');
+        const tBox = $('#exam-timer');
+        if (tElem) tElem.textContent = formatSeconds(diffSec);
+        if (tBox && diffSec < 300) tBox.classList.add('urgent');
+
+        if (diffSec <= 0) {
+          stopExamTimer();
+          toast('Vaqt tugadi! Imtihon yakunlanmoqda...', 'info');
+          finishExamAction();
+        }
+      }, 1000);
+    }
+
+    function formatSeconds(sec) {
+      if (sec < 0) sec = 0;
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    async function selectAnswer(opt) {
+      haptic('selection');
+      const qIndex = activeExam.currentIndex || 0;
+      const q = activeExam.questions[qIndex];
+      if (q.locked) return;
+      q.chosen = opt;
+      renderExamUI();
+
+      try {
+        await api(`/tests/${activeExam.attempt_id}/answer`, {
+          method: 'POST',
+          body: { position: q.position, chosen: opt }
+        });
+      } catch (e) {
+        toast(e.message, 'err');
+      }
+    }
+
+    async function toggleFlag() {
+      haptic();
+      const qIndex = activeExam.currentIndex || 0;
+      const q = activeExam.questions[qIndex];
+      if (q.locked) return;
+      q.flagged = q.flagged ? 0 : 1;
+      renderExamUI();
+
+      try {
+        await api(`/tests/${activeExam.attempt_id}/answer`, {
+          method: 'POST',
+          body: { position: q.position, flagged: q.flagged }
+        });
+      } catch (e) {}
+    }
+
+    function jumpQuestion(idx) {
+      haptic('selection');
+      activeExam.currentIndex = idx;
+      renderExamUI();
+    }
+
+    function nextQuestion() {
+      const nextIdx = (activeExam.currentIndex || 0) + 1;
+      if (nextIdx < activeExam.questions.length) jumpQuestion(nextIdx);
+    }
+
+    function prevQuestion() {
+      const prevIdx = (activeExam.currentIndex || 0) - 1;
+      if (prevIdx >= 0) jumpQuestion(prevIdx);
+    }
+
+    function confirmFinishExam() {
+      haptic();
+      const answered = activeExam.questions.filter(x => x.chosen).length;
+      const total = activeExam.questions.length;
+      const unans = total - answered;
+
+      openModal(`
+        <div class="modal-sheet-handle"></div>
+        <div class="modal-header">
+          <b style="font-size:16px">Imtihonni yakunlaysizmi?</b>
+          <button class="modal-close" onclick="closeModal()">${icon('x', 16)}</button>
+        </div>
+        <div class="card" style="background:var(--surface-subtle);margin:12px 0">
+          <div class="row"><div class="grow">Javob berilgan savollar</div><b>${answered} ta</b></div>
+          <div class="row"><div class="grow">Javobsiz qolgan savollar</div><b style="color:${unans > 0 ? 'var(--danger)' : 'var(--success)'}">${unans} ta</b></div>
+        </div>
+        <p class="muted" style="margin-bottom:14px">Imtihon yakunlangach, javoblarni qayta o‘zgartirib bo‘lmaydi.</p>
+        <div style="display:flex;gap:10px">
+          <button class="btn ghost" onclick="closeModal()">Davom etish</button>
+          <button class="btn danger" onclick="finishExamAction()">Ha, yakunlash</button>
+        </div>
+      `);
+    }
+
+    async function finishExamAction() {
+      closeModal();
+      loading();
+      stopExamTimer();
+
+      try {
+        const res = await api(`/tests/${activeExam.attempt_id}/finish`, { method: 'POST' });
+        activeExam = null;
+        haptic('success');
+        toast('Imtihon muvaffaqiyatli yakunlandi!', 'ok');
+        viewResultDetail(res.attempt_id);
+      } catch (e) {
+        toast(e.message, 'err');
+        showTab();
+      }
+    }
+
+    // ----------------- 4. NATIJALAR VA TAHLIL -----------------
+    async function renderResults() {
+      let rList = [];
+      try {
+        rList = await api('/results');
+      } catch (e) {
+        rList = [];
+      }
+
+      app.innerHTML = `
+        <h2>
+          <span>Natijalar tarixi</span>
+          <span class="badge">${rList.length} ta test</span>
+        </h2>
+        ${rList.length ? `
+          <div class="card">
+            <h3>O‘zlashtirish dinamikasi</h3>
+            <canvas id="chart-results"></canvas>
+          </div>
+          <div class="card" style="padding:6px 14px">
+            ${rList.map(r => `
+              <div class="row" style="cursor:pointer" onclick="viewResultDetail(${r.attempt_id})">
+                <div class="grow">
+                  <div class="t">${esc(r.title || 'Informatika attestatsiya testi')}</div>
+                  <div class="sub">${r.correct} to‘g‘ri · ${r.wrong} xato · ${fmtDate(r.created_at)}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span class="badge ${r.percent >= 86 ? 'gold' : (r.percent >= 56 ? 'success' : 'danger')}">
+                    ${r.percent}%
+                  </span>
+                  ${icon('chevronR', 14, 'muted')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : `
+          <div class="card muted" style="text-align:center;padding:40px 18px">
+            <div style="color:var(--text-subtle);margin-bottom:10px">${icon('award', 36)}</div>
+            <b style="color:var(--text);display:block;margin-bottom:6px">Hozircha natijalar mavjud emas</b>
+            <p>Attestatsiya sinovlarini yechib o‘z darajangizni bilib oling!</p>
+            <button class="btn sm" style="margin:14px auto 0" onclick="curTab='tests';showTab()">Testlarni ko‘rish</button>
+          </div>
+        `}
+      `;
+
+      if (rList.length) {
+        const isDark = document.documentElement.dataset.theme === 'dark';
+        const rev = [...rList].reverse().slice(-10);
+        chartInstance = new Chart($('#chart-results'), {
+          type: 'line',
+          data: {
+            labels: rev.map(x => fmtDate(x.created_at).slice(5)),
+            datasets: [{
+              data: rev.map(x => x.percent),
+              borderColor: isDark ? '#3b82f6' : '#2563eb',
+              backgroundColor: isDark ? 'rgba(59,130,246,0.12)' : 'rgba(37,99,235,0.08)',
+              fill: true,
+              tension: 0.35,
+              pointRadius: 4.5,
+              pointBackgroundColor: isDark ? '#3b82f6' : '#2563eb'
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { min: 0, max: 100, ticks: { callback: v => v + '%', color: isDark ? '#94a3b8' : '#64748b' }, grid: { color: isDark ? 'rgba(255,255,255,0.06)' : '#e2e8f0' } },
+              x: { ticks: { color: isDark ? '#94a3b8' : '#64748b' }, grid: { display: false } }
+            }
+          }
+        });
+      }
+    }
+
+    async function viewResultDetail(attemptId) {
+      loading();
+      try {
+        const detail = await api(`/results/${attemptId}`);
+        renderResultDetailView(detail);
+      } catch (e) {
+        toast(e.message, 'err');
+        showTab();
+      }
+    }
+
+    function renderResultDetailView(detail) {
+      const navEl = $('#nav');
+      if (navEl) {
+        navEl.hidden = false;
+        navEl.style.display = '';
+      }
+
+      const res = detail.result;
+      const isPass = res.percent >= 56;
+      if (res.percent >= 86) {
+        triggerConfetti();
+      }
+
+      app.innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+          <button class="btn sm ghost" onclick="showTab()">${icon('arrowLeft', 16)} Orqaga</button>
+          <b style="font-size:16px">Imtihon Natijasi</b>
+        </div>
+
+        <div class="card" style="text-align:center;padding:26px 18px;position:relative;overflow:hidden">
+          <div style="margin-bottom:10px">
+            <span class="badge ${isPass ? 'success' : 'danger'}" style="font-size:12px;padding:4px 14px">
+              ${isPass ? icon('check', 14) + ' Muvaffaqiyatli topshirildi' : icon('x', 14) + ' Yetarli ball to‘planmadi'}
+            </span>
+          </div>
+          <div style="font-size:42px;font-weight:900;letter-spacing:-0.03em;color:${isPass ? 'var(--success)' : 'var(--danger)'};margin:4px 0">
+            ${res.percent}%
+          </div>
+          <b style="font-size:16px;display:block;margin-bottom:4px">${esc(res.grade || 'Attestatsiya natijasi')}</b>
+          <div class="muted" style="font-size:12.5px">Jami savollar: ${res.total_questions} ta · Sarflangan vaqt: ${formatSeconds(res.time_spent_seconds)}</div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card stat"><b style="color:var(--success)">${res.correct_count}</b><span>To‘g‘ri</span></div>
+          <div class="card stat"><b style="color:var(--danger)">${res.wrong_count}</b><span>Xato</span></div>
+          <div class="card stat"><b style="color:var(--text-muted)">${res.skipped_count}</b><span>Belgilanmagan</span></div>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-bottom:16px">
+          ${res.wrong_count > 0 ? `
+            <button class="btn" style="flex:1" id="btn-retake-mistakes">
+              Xatolar ustida ishlash (${res.wrong_count})
+            </button>
+          ` : ''}
+          <button class="btn ghost" style="flex:1" onclick="showTab()">
+            Bosh sahifaga
+          </button>
+        </div>
+
+        <h2>Xatolar va Savollar tahlili</h2>
+        <div id="analysis-list" style="display:flex;flex-direction:column;gap:10px">
+          ${renderAnalysisQuestions(detail.answers)}
+        </div>
+      `;
+
+      if ($('#btn-retake-mistakes')) {
+        $('#btn-retake-mistakes').onclick = async () => {
+          loading();
+          try {
+            const re = await api('/tests/retake-mistakes', {
+              method: 'POST',
+              body: { attempt_id: res.attempt_id }
+            });
+            loadExam(re.attempt_id);
+          } catch (e) {
+            toast(e.message, 'err');
+            renderResultDetailView(detail);
+          }
+        };
+      }
+    }
+
+    function renderAnalysisQuestions(answers) {
+      if (!answers || !answers.length) return '<p class="muted">Savollar tahlili mavjud emas.</p>';
+
+      return answers.map(a => {
+        const isOk = a.is_correct === 1;
+        return `
+          <div class="card" style="margin:0;border-left:4px solid ${isOk ? 'var(--success)' : 'var(--danger)'}">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span class="badge">Savol ${a.position} · ${esc(a.topic_name || '')}</span>
+              <span class="badge ${isOk ? 'success' : 'danger'}">
+                ${isOk ? icon('check', 12) + ' To‘g‘ri' : icon('x', 12) + ' Xato'}
+              </span>
+            </div>
+            <div style="font-weight:600;font-size:14px;line-height:1.5;margin-bottom:10px;user-select:text">
+              ${esc(a.text)}
+            </div>
+
+            ${a.image_url ? `
+              <div class="q-img-wrap" style="margin:6px 0 12px">
+                <img src="${esc(a.image_url)}" alt="Savol rasmi" onclick="openZoomImage('${esc(a.image_url)}')">
+              </div>
+            ` : ''}
+
+            <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;margin-bottom:8px">
+              ${['A', 'B', 'C', 'D'].map(opt => {
+                const optText = a['option_' + opt.toLowerCase()];
+                if (!optText) return '';
+                const isCorrectOpt = a.answer === opt;
+                const isUserChosen = a.chosen === opt;
+
+                let borderStyle = 'border:1px solid var(--border);background:var(--surface)';
+                let labelExtra = '';
+
+                if (isCorrectOpt) {
+                  borderStyle = 'border:1.5px solid var(--success);background:var(--success-subtle);color:var(--success);font-weight:600';
+                  labelExtra = ' (To‘g‘ri javob)';
+                } else if (isUserChosen && !isOk) {
+                  borderStyle = 'border:1.5px solid var(--danger);background:var(--danger-subtle);color:var(--danger);font-weight:600';
+                  labelExtra = ' (Sizning javobingiz)';
+                }
+
+                return `
+                  <div style="padding:9px 12px;border-radius:8px;display:flex;gap:8px;align-items:center;${borderStyle}">
+                    <b style="font-family:var(--font-mono)">${opt})</b>
+                    <span>${esc(optText)}</span>
+                    <span style="font-size:11px;margin-left:auto">${labelExtra}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            ${a.explanation ? `
+              <div style="background:var(--surface-subtle);padding:10px 14px;border-radius:8px;font-size:12.5px;line-height:1.45;margin-top:6px;color:var(--text-muted)">
+                <b style="color:var(--text);display:block;margin-bottom:3px">Izoh va tushuntirish:</b>
+                ${esc(a.explanation)}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ----------------- 5. REYTING TIZIMI -----------------
+    let curRankPeriod = 'all';
+    let curRankRole = 'all';
+
+    async function renderLeaderboard() {
+      let data = { list: [], my_rank: null };
+      try {
+        data = await api(`/leaderboard?period=${curRankPeriod}&role=${curRankRole}`);
+      } catch (e) {}
+
+      const list = data.list || [];
+      const myRank = data.my_rank || null;
+
+      const top1 = list[0] || null;
+      const top2 = list[1] || null;
+      const top3 = list[2] || null;
+
+      app.innerHTML = `
+        <div class="seg">
+          <button class="${curRankPeriod === 'week' ? 'on' : ''}" onclick="changeRankFilter('week', '${curRankRole}')">Haftalik</button>
+          <button class="${curRankPeriod === 'month' ? 'on' : ''}" onclick="changeRankFilter('month', '${curRankRole}')">Oylik</button>
+          <button class="${curRankPeriod === 'all' ? 'on' : ''}" onclick="changeRankFilter('all', '${curRankRole}')">Barcha davr</button>
+        </div>
+
+        <div style="display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px">
+          <button class="btn sm ${curRankRole === 'all' ? '' : 'ghost'}" onclick="changeRankFilter('${curRankPeriod}', 'all')">Barchasi</button>
+          <button class="btn sm ${curRankRole === 'teacher' ? '' : 'ghost'}" onclick="changeRankFilter('${curRankPeriod}', 'teacher')">O‘qituvchilar</button>
+          <button class="btn sm ${curRankRole === 'student' ? '' : 'ghost'}" onclick="changeRankFilter('${curRankPeriod}', 'student')">O‘quvchilar</button>
+        </div>
+
+        ${list.length ? `
+          <div class="podium">
+            <!-- 2-o'rin -->
+            <div class="pod-item second">
+              ${top2 ? avatar(top2, 'sm') : '<div class="av sm">-</div>'}
+              <b style="font-size:12px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80px">
+                ${top2 ? esc(top2.first_name) : '-'}
+              </b>
+              <div class="muted" style="font-size:11px">${top2 ? top2.rating + ' ball' : ''}</div>
+              <div class="pod-box"><b style="font-size:16px;color:var(--text-muted)">2</b></div>
+            </div>
+
+            <!-- 1-o'rin -->
+            <div class="pod-item first">
+              <div style="color:var(--gold);margin-bottom:2px">${icon('sparkles', 16)}</div>
+              ${top1 ? avatar(top1, 'sm') : '<div class="av sm">-</div>'}
+              <b style="font-size:13px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:86px;color:var(--gold)">
+                ${top1 ? esc(top1.first_name) : '-'}
+              </b>
+              <div class="muted" style="font-size:11px">${top1 ? top1.rating + ' ball' : ''}</div>
+              <div class="pod-box"><b style="font-size:18px;color:var(--gold)">1</b></div>
+            </div>
+
+            <!-- 3-o'rin -->
+            <div class="pod-item third">
+              ${top3 ? avatar(top3, 'sm') : '<div class="av sm">-</div>'}
+              <b style="font-size:12px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80px">
+                ${top3 ? esc(top3.first_name) : '-'}
+              </b>
+              <div class="muted" style="font-size:11px">${top3 ? top3.rating + ' ball' : ''}</div>
+              <div class="pod-box"><b style="font-size:15px;color:var(--text-muted)">3</b></div>
+            </div>
+          </div>
+        ` : ''}
+
+        ${myRank ? `
+          <div class="card alert" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;border:1.5px solid var(--primary-border)">
+            <div style="display:flex;gap:10px;align-items:center">
+              ${avatar(myRank, 'sm')}
+              <div>
+                <b style="font-size:14px">Sizning o‘rningiz: #${myRank.rank}</b>
+                <div class="muted" style="font-size:11px">${myRank.tests_count} ta test · o‘rtacha ${myRank.avg_percent}%</div>
+              </div>
+            </div>
+            <b style="font-size:16px;color:var(--primary)">${myRank.rating} ball</b>
+          </div>
+        ` : ''}
+
+        <div class="card" style="padding:6px 14px">
+          ${list.length ? list.map(item => `
+            <div class="row">
+              <b style="width:24px;font-size:13px;color:${item.rank <= 3 ? 'var(--gold)' : 'var(--text-muted)'}">${item.rank}</b>
+              ${avatar(item, 'sm')}
+              <div class="grow">
+                <div class="t">${esc(item.first_name)} ${esc(item.last_name || '')}</div>
+                <div class="sub">${item.tests_count} ta test · o‘rtacha ${item.avg_percent}%</div>
+              </div>
+              <b style="font-size:14px;color:var(--text)">${item.rating}</b>
+            </div>
+          `).join('') : '<p class="muted" style="padding:16px 0;text-align:center">Hozircha reyting ishtirokchilari yo‘q.</p>'}
+        </div>
+      `;
+    }
+
+    function changeRankFilter(period, role) {
+      curRankPeriod = period;
+      curRankRole = role;
+      loading();
+      renderLeaderboard();
+    }
+
+    // ----------------- 6. PROFIL BO'LIMI -----------------
+    async function renderProfile() {
+      try {
+        const freshMe = await api('/me');
+        me = { ...me, ...freshMe };
+      } catch (e) {}
+
+      app.innerHTML = `
+        <div class="profile-hero">
+          ${avatar(me, 'lg')}
+          <div style="flex:1;min-width:0">
+            <b style="font-size:18px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+              ${esc(me.first_name)} ${esc(me.last_name)}
+            </b>
+            <div class="muted" style="font-size:12px;margin-top:2px">ID: <code>${me.id}</code> · @${esc(me.username || 'mavjud_emas')}</div>
+            <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+              <span class="badge active">${me.role === 'teacher' ? 'O‘qituvchi' : 'O‘quvchi'}</span>
+              <span class="badge ${me.premium ? 'gold' : ''}">${me.premium ? icon('sparkles', 12) + ' Premium' : 'Standart'}</span>
+            </div>
+          </div>
+          <button class="btn sm ${me.premium ? 'ghost' : 'gold'}" onclick="openPremiumModal()">
+            ${icon('sparkles', 13)} ${me.premium ? 'Tariflar' : 'Faollashtirish'}
+          </button>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <h3 style="margin-bottom:0">Shaxsiy & Kasbiy Ma‘lumotlar</h3>
+            <button class="btn sm ghost" onclick="openEditProfileModal()">
+              Tahrirlash
+            </button>
+          </div>
+
+          <div class="row">
+            <div class="grow">
+              <div class="t">Telefon raqam</div>
+              <div class="sub">${esc(me.phone || 'Kiritilmagan')}</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="grow">
+              <div class="t">Hudud / Viloyat</div>
+              <div class="sub">${esc(me.region || 'Kiritilmagan')}</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="grow">
+              <div class="t">Tuman / Shahar</div>
+              <div class="sub">${esc(me.district || 'Kiritilmagan')}</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="grow">
+              <div class="t">Ta‘lim muassasasi</div>
+              <div class="sub">${esc(me.school || 'Kiritilmagan')}</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="grow">
+              <div class="t">Toifa / Daraja</div>
+              <div class="sub">${esc(me.category_grade || 'Mutaxassis')}</div>
+            </div>
+            <span class="badge gold">${esc(me.category_grade || 'Mutaxassis')}</span>
+          </div>
+          <div class="row">
+            <div class="grow">
+              <div class="t">Fan yo‘nalishi</div>
+              <div class="sub">${esc(me.subject || 'Informatika')}</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="grow">
+              <div class="t">Premium amal qilish muddati</div>
+              <div class="sub">${me.premium ? (me.premium_until ? fmtDate(me.premium_until) : 'Muddatsiz faol') : 'Mavjud emas'}</div>
+            </div>
+            <span class="badge ${me.premium ? 'gold' : ''}">${me.premium ? 'Faol' : 'Oddiy'}</span>
+          </div>
+          <div class="row">
+            <div class="grow">
+              <div class="t">Ro‘yxatdan o‘tilgan sana</div>
+              <div class="sub">${fmtDate(me.registered_at)}</div>
+            </div>
+          </div>
+        </div>
+
+        ${me.role === 'teacher' ? `
+          <div class="card">
+            <h3><span>O‘qituvchi kabineti</span><span class="badge active">Sinflar & Guruhlar</span></h3>
+            <p class="muted" style="margin-bottom:12px">O‘quvchilaringiz uchun guruhlar oching va ularning sinov natijalarini monitoring qiling.</p>
+            <button class="btn ghost" onclick="openTeacherCabinetModal()">
+              Guruhlarni boshqarish ${icon('chevronR', 14)}
+            </button>
+          </div>
+        ` : `
+          <div class="card">
+            <h3>O‘quvchi kabineti</h3>
+            <p class="muted" style="margin-bottom:12px">O‘qituvchingiz bergan taklif kodi orqali sinf guruhiga qo‘shiling.</p>
+            <button class="btn ghost" onclick="openJoinGroupModal()">
+              Guruhga qo‘shilish ${icon('chevronR', 14)}
+            </button>
+          </div>
+        `}
+
+        ${me.is_admin ? `
+          <div class="card" style="border-left:4px solid var(--primary)">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <b style="font-size:15px;color:var(--primary);display:flex;align-items:center;gap:6px">
+                ${icon('shield', 18)} Admin Boshqaruv Paneli
+              </b>
+              <span class="badge active">Administrator</span>
+            </div>
+            <p class="muted" style="margin-bottom:12px">Savollar bazasi, Excel import, statistika, majburiy kanallar va to‘lovlar nazorati.</p>
+            <button class="btn" onclick="openAdminPanelModal()">
+              Admin panelni ochish ${icon('arrowRight', 16)}
+            </button>
+          </div>
+        ` : ''}
+
+        <button class="btn ghost" id="btn-theme-toggle" style="margin-top:6px">
+          ${document.documentElement.dataset.theme === 'dark' ? icon('sun', 16) + ' Yorug‘ rejimga o‘tish' : icon('moon', 16) + ' Tungi rejimga o‘tish'}
+        </button>
+      `;
+
+      $('#btn-theme-toggle').onclick = () => {
+        const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+        renderProfile();
+      };
+    }
+
+    function openEditProfileModal() {
+      const uRegions = [
+        "Toshkent shahri", "Toshkent viloyati", "Samarqand viloyati", "Farg'ona viloyati",
+        "Andijon viloyati", "Namangan viloyati", "Buxoro viloyati", "Qashqadaryo viloyati",
+        "Surxondaryo viloyati", "Xorazm viloyati", "Navoiy viloyati", "Jizzax viloyati",
+        "Sirdaryo viloyati", "Qoraqalpog'iston Respublikasi"
+      ];
+
+      openModal(`
+        <div class="modal-sheet-handle"></div>
+        <div class="modal-header">
+          <b style="font-size:16px">Profil ma‘lumotlarini tahrirlash</b>
+          <button class="modal-close" onclick="closeModal()">${icon('x', 16)}</button>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label>Ism</label>
+            <input type="text" id="edit-fn" value="${esc(me.first_name || '')}">
+          </div>
+          <div>
+            <label>Familiya</label>
+            <input type="text" id="edit-ln" value="${esc(me.last_name || '')}">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label>Telefon raqam</label>
+            <input type="tel" id="edit-phone" value="${esc(me.phone || '+998')}">
+          </div>
+          <div>
+            <label>Toifa / Maqom</label>
+            <select id="edit-category">
+              <option value="Mutaxassis" ${me.category_grade === 'Mutaxassis' ? 'selected' : ''}>Mutaxassis</option>
+              <option value="2-toifa" ${me.category_grade === '2-toifa' ? 'selected' : ''}>2-toifa</option>
+              <option value="1-toifa" ${me.category_grade === '1-toifa' ? 'selected' : ''}>1-toifa</option>
+              <option value="Oliy toifa" ${me.category_grade === 'Oliy toifa' ? 'selected' : ''}>Oliy toifa</option>
+              <option value="Talaba" ${me.category_grade === 'Talaba' ? 'selected' : ''}>Talaba / Bitiruvchi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label>Viloyat</label>
+            <select id="edit-region">
+              <option value="">-- Tanlang --</option>
+              ${uRegions.map(r => `<option value="${r}" ${me.region === r ? 'selected' : ''}>${r}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label>Tuman / Shahar</label>
+            <input type="text" id="edit-district" value="${esc(me.district || '')}">
+          </div>
+        </div>
+
+        <div>
+          <label>Maktab / Ta‘lim muassasasi</label>
+          <input type="text" id="edit-school" value="${esc(me.school || '')}">
+        </div>
+
+        <button class="btn" id="btn-save-profile" style="margin-top:10px">
+          O‘zgarishlarni saqlash
+        </button>
+      `);
+
+      $('#btn-save-profile').onclick = async () => {
+        const fn = $('#edit-fn').value.trim();
+        const ln = $('#edit-ln').value.trim();
+        const phone = $('#edit-phone').value.trim();
+        const category_grade = $('#edit-category').value;
+        const region = $('#edit-region').value;
+        const district = $('#edit-district').value.trim();
+        const school = $('#edit-school').value.trim();
+
+        const btn = $('#btn-save-profile');
+        btn.disabled = true;
+        btn.textContent = 'Saqlanmoqda...';
+
+        try {
+          await api('/profile/update', {
+            method: 'POST',
+            body: {
+              first_name: fn,
+              last_name: ln,
+              phone: phone,
+              category_grade: category_grade,
+              region: region,
+              district: district,
+              school: school
+            }
+          });
+          me = { ...me, first_name: fn, last_name: ln, phone, category_grade, region, district, school };
+          toast('Profil ma‘lumotlari muvaffaqiyatli saqlandi!', 'ok');
+          closeModal();
+          renderProfile();
+        } catch (e) {
+          toast(e.message, 'err');
+          btn.disabled = false;
+          btn.textContent = 'O‘zgarishlarni saqlash';
+        }
+      };
+    }
+
+    // ----------------- MODAL FRAMEWORK -----------------
+    function openModal(html) {
+      $('#modal-container').innerHTML = `
+        <div class="modal-overlay" onclick="handleOverlayClick(event)">
+          <div class="modal-content">${html}</div>
+        </div>
+      `;
+    }
+
+    function closeModal() {
+      $('#modal-container').innerHTML = '';
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target.classList.contains('modal-overlay')) closeModal();
+    }
+
+    // ----------------- PREMIUM MODAL -----------------
+    let currentSelectedPlanId = null;
+
+    async function openPremiumModal() {
+      haptic();
+      modalLoading('TestPro Premium');
+      let plans = [];
+      try {
+        plans = await api('/plans');
+      } catch (e) {
+        plans = [];
+      }
+
+      const role = me?.role || 'teacher';
+      const rolePlans = plans.filter(p => p.audience === role);
+      currentSelectedPlanId = rolePlans[0]?.id || null;
+
+      openModal(`
+        <div class="modal-sheet-handle"></div>
+        <div class="modal-header">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="color:var(--gold)">${icon('sparkles', 22)}</span>
+            <b style="font-size:17px">TestPro Premium</b>
+          </div>
+          <button class="modal-close" onclick="closeModal()">${icon('x', 16)}</button>
+        </div>
+
+        <p class="muted" style="margin-bottom:14px">
+          Attestatsiyaga 100% tayyor bo‘ling! Barcha 50 savollik to‘liq sinovlar va tahlillarga cheksiz kirish huquqi.
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px">
+            <span style="color:var(--success)">${icon('check', 15)}</span> 50 savollik rasmiy attestatsiya imtihonlari
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px">
+            <span style="color:var(--success)">${icon('check', 15)}</span> 18 ta mavzu bo‘yicha to‘liq savollar bazasi
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px">
+            <span style="color:var(--success)">${icon('check', 15)}</span> Xatolar ustida ishlash va batafsil izohlar
+          </div>
+        </div>
+
+        <h3 style="margin-bottom:8px">Tarifni tanlang:</h3>
+        <div id="plans-list">
+          ${rolePlans.length ? rolePlans.map((p, idx) => `
+            <div class="plan-card ${idx === 0 ? 'active' : ''}" data-id="${p.id}" onclick="selectPlanCard(this, ${p.id})">
+              ${p.days === 30 ? '<div class="plan-badge">Eng Ommabop</div>' : ''}
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <b>${esc(p.name)}</b>
+                <span class="muted" style="font-size:12px">${p.days} kun</span>
+              </div>
+              <div class="plan-price">${p.price.toLocaleString()} so‘m</div>
+              <div class="muted" style="font-size:12px">${esc(p.features || '')}</div>
+            </div>
+          `).join('') : '<p class="muted">Tariflar tez orada yangilanadi.</p>'}
+        </div>
+
+        <h3 style="margin:14px 0 8px">To‘lov usulini tanlang:</h3>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button class="btn gold" onclick="processPayment('card')">
+            ${icon('creditCard', 16)} Karta orqali to‘lash (Chek yuborish)
+          </button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <button class="btn ghost" style="border-color:#00a3ff;color:#00a3ff;font-weight:700" onclick="processPayment('click')">Click</button>
+            <button class="btn ghost" style="border-color:#00cccc;color:#00cccc;font-weight:700" onclick="processPayment('payme')">Payme</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function selectPlanCard(elem, planId) {
+      haptic('selection');
+      currentSelectedPlanId = planId;
+      $$('#plans-list .plan-card').forEach(x => x.classList.remove('active'));
+      elem.classList.add('active');
+    }
+
+    async function processPayment(provider) {
+      haptic();
+      const activeCard = $('#plans-list .plan-card.active');
+      const planId = currentSelectedPlanId || (activeCard ? Number(activeCard.dataset.id) : null);
+      if (!planId) return toast('Iltimos, avval tarifni tanlang', 'err');
+
+      modalLoading('To‘lov tayyorlanmoqda...');
+      try {
+        const res = await api('/payments/create', {
+          method: 'POST',
+          body: { plan_id: planId, provider: provider }
+        });
+
+        if (provider === 'click' || provider === 'payme') {
+          if (res.pay_url) {
+            if (tg?.openLink) tg.openLink(res.pay_url);
+            else window.open(res.pay_url, '_blank');
+            openPaymentWaitModal(res.payment_id, res.plan_name, res.amount);
+          } else {
+            closeModal();
+            toast('To‘lov havolasi yaratilmadi', 'err');
+          }
+        } else {
+          openCardPaymentModal(res);
+        }
+      } catch (e) {
+        closeModal();
+        toast(e.message, 'err');
+      }
+    }
+
+    function openCardPaymentModal(res) {
+      openModal(`
+        <div class="modal-sheet-handle"></div>
+        <div class="modal-header">
+          <b style="font-size:16px">Karta orqali to‘lov</b>
+          <button class="modal-close" onclick="openPremiumModal()">${icon('arrowLeft', 16)}</button>
+        </div>
+
+        <div class="card" style="margin-bottom:12px;background:var(--surface-subtle)">
+          <div class="muted" style="font-size:12px;margin-bottom:2px">O‘tkazma summasi:</div>
+          <div style="font-size:22px;font-weight:800;color:var(--text);margin-bottom:10px">
+            ${res.amount.toLocaleString()} so‘m
+          </div>
+
+          <div class="muted" style="font-size:12px;margin-bottom:3px">Karta raqami:</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface);padding:8px 12px;border-radius:8px;border:1px solid var(--border);margin-bottom:6px">
+            <span id="card-num-text" style="font-family:var(--font-mono);font-size:15px;font-weight:700;user-select:text">${res.card_number || '8600 0000 0000 0000'}</span>
+            <button class="btn sm ghost" style="padding:4px 8px;font-size:11px" onclick="copyCardNumber()">
+              ${icon('copy', 13)} Nusxa
+            </button>
+          </div>
+          <div class="muted" style="font-size:12px">Qabul qiluvchi: <b>${esc(res.card_holder || 'Admin')}</b></div>
+        </div>
+
+        <div style="font-size:13px;line-height:1.45;margin-bottom:12px">
+          1. Yuqoridagi kartaga to‘lovni bajaring.<br>
+          2. Chek ma’lumotini yoki tranzaksiya vaqtini yozib, <b>«Chekni yuborish»</b> tugmasini bosing:
+        </div>
+
+        <label>Chek ma’lumoti (tranzaksiya ID yoki vaqti):</label>
+        <textarea id="receipt-comment" rows="2" placeholder="Masalan: 14:30 da o‘tkazildi yoki tranzaksiya ID"></textarea>
+
+        <button class="btn gold" id="btn-submit-receipt" style="margin-top:8px" onclick="submitReceipt(${res.payment_id})">
+          Chekni tasdiqlashga yuborish
+        </button>
+      `);
+    }
+
+    function copyCardNumber() {
+      const num = $('#card-num-text')?.textContent || '';
+      copyToClipboard(num.replace(/\s+/g, ''));
+      haptic('selection');
+      toast('Karta raqami nusxalandi!', 'ok');
+    }
+
+    async function submitReceipt(paymentId) {
+      const comment = $('#receipt-comment')?.value.trim();
+      if (!comment) return toast('Iltimos, chek ma’lumotini yozing', 'err');
+
+      const btn = $('#btn-submit-receipt');
+      if (btn) { btn.disabled = true; btn.textContent = 'Yuborilmoqda...'; }
+
+      try {
+        await api(`/payments/${paymentId}/submit`, {
+          method: 'POST',
+          body: { comment: comment }
+        });
+        haptic('success');
+        toast('Chekingiz qabul qilindi! Admin tekshirib tasdiqlaydi.', 'ok');
+        closeModal();
+      } catch (e) {
+        toast(e.message, 'err');
+        if (btn) { btn.disabled = false; btn.textContent = 'Chekni tasdiqlashga yuborish'; }
+      }
+    }
+
+    function openPaymentWaitModal(paymentId, planName, amount) {
+      openModal(`
+        <div class="modal-sheet-handle"></div>
+        <div style="text-align:center;padding:16px 8px">
+          <div style="color:var(--primary);margin-bottom:12px">${icon('clock', 38)}</div>
+          <h3 style="margin:0 0 6px;justify-content:center">To‘lov jarayonda</h3>
+          <p class="muted" style="font-size:13px;margin-bottom:16px">
+            <b>${esc(planName)}</b> (${amount.toLocaleString()} so‘m) uchun to‘lov oynasi ochildi. To‘lovni yakunlagach, quyidagi tugmani bosing:
+          </p>
+          <button class="btn ok" onclick="closeModal(); boot(); toast('Status tekshirilmoqda...', 'info')">
+            To‘lovni yakunladim
+          </button>
+        </div>
+      `);
+    }
+
+    // ----------------- MANDATORY CHANNELS -----------------
+    async function checkMandatoryChannels() {
+      try {
+        const ch = await api('/channels/check');
+        if (ch && ch.required && !ch.subscribed) openChannelsLockModal(ch.channels);
+      } catch (e) {}
+    }
+
+    function openChannelsLockModal(channels) {
+      openModal(`
+        <div class="modal-sheet-handle"></div>
+        <div style="text-align:center;padding:10px 0">
+          <div style="color:var(--primary);margin-bottom:10px">${icon('shield', 36)}</div>
+          <h2 style="margin:0 0 6px;justify-content:center">Kanalga a’zo bo‘ling</h2>
+          <p class="muted" style="font-size:13px;margin-bottom:16px">
+            TestPro platformasidan to‘liq foydalanish uchun quyidagi rasmiy kanallarimizga obuna bo‘ling:
+          </p>
+
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+            ${channels.map(c => `
+              <a href="${esc(c.invite_link || ('https://t.me/' + c.chat_id.replace('@', '')))}"
+                 target="_blank" class="card"
+                 style="display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:var(--text);border:1px solid var(--border);padding:12px;margin:0">
+                <b style="font-size:14px">${esc(c.title || c.chat_id)}</b>
+                <span class="badge active">A’zo bo‘lish ${icon('chevronR', 12)}</span>
+              </a>
+            `).join('')}
+          </div>
+
+          <button class="btn" id="btn-check-sub">A’zo bo‘ldim (Tekshirish)</button>
+        </div>
+      `);
+
+      $('#btn-check-sub').onclick = async () => {
+        const btn = $('#btn-check-sub');
+        btn.disabled = true;
+        try {
+          const ch = await api('/channels/check');
+          if (ch.subscribed) {
+            closeModal();
+            toast('Obuna tasdiqlandi!', 'ok');
+            showTab();
+          } else {
+            openChannelsLockModal(ch.channels);
+            toast('Barcha kanallarga a’zo bo‘lmadingiz', 'err');
+          }
+        } catch (e) {
+          toast(e.message, 'err');
+          closeModal();
+        }
+      };
+    }
+
+    // ----------------- TEACHER CABINET -----------------
+    async function openTeacherCabinetModal() {
+      modalLoading('O‘qituvchi Kabineti');
+      try {
+        const groups = await api('/teacher/groups');
+        renderTeacherCabinetView(groups);
+      } catch (e) {
+        closeModal();
+        toast(e.message, 'err');
+      }
+    }
+
+    function renderTeacherCabinetView(groups) {
+      openModal(`
+        <div class="modal-sheet-handle"></div>
+        <div class="modal-header">
+          <b style="font-size:16px">O‘qituvchi Kabineti</b>
+          <button class="modal-close" onclick="closeModal()">${icon('x', 16)}</button>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-bottom:14px">
+          <input type="text" id="new-grp-name" placeholder="Yangi sinf/guruh nomi" style="margin:0">
+          <button class="btn sm" id="btn-create-grp" style="flex:none">Yaratish</button>
+        </div>
+
+        <h3>Mening sinflarim / guruhlarim</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;max-height:55vh;overflow-y:auto">
+          ${groups.length ? groups.map(g => `
+            <div class="card" style="margin:0;cursor:pointer" onclick="viewGroupDetails(${g.id})">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div>
+                  <b style="font-size:14px">${esc(g.name)}</b>
+                  <div class="muted" style="font-size:12px">Kod: <code>${g.invite_code}</code> · ${g.members_count} ta o‘quvchi</div>
+                </div>
+                ${icon('chevronR', 14, 'muted')}
+              </div>
+            </div>
+          `).join('') : '<p class="muted">Hozircha guruhlar yaratilmagan.</p>'}
+        </div>
+      `);
+
+      $('#btn-create-grp').onclick = async () => {
+        const name = $('#new-grp-name').value.trim();
+        if (!name) return toast('Guruh nomini kiriting', 'err');
+        try {
+          await api('/teacher/groups/create', { method: 'POST', body: { name } });
+          toast('Guruh yaratildi!', 'ok');
+          openTeacherCabinetModal();
+        } catch (e) {
+          toast(e.message, 'err');
+        }
+      };
+    }
+
+    async function viewGroupDetails(groupId) {
+      modalLoading('Guruh ma’lumotlari');
+      try {
+        const data = await api(`/teacher/groups/${groupId}`);
+        openModal(`
+          <div class="modal-sheet-handle"></div>
+          <div class="modal-header">
+            <div>
+              <b style="font-size:16px">${esc(data.group.name)}</b>
+              <div class="muted" style="font-size:11px">Taklif kodi: <code style="user-select:text">${data.group.invite_code}</code></div>
+            </div>
+            <button class="modal-close" onclick="openTeacherCabinetModal()">${icon('arrowLeft', 16)}</button>
+          </div>
+
+          <h3 style="margin-top:10px">O‘quvchilar natijalari (${data.members.length} ta)</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;max-height:55vh;overflow-y:auto">
+            ${data.members.length ? data.members.map(m => `
+              <div class="card" style="margin:0;padding:10px 12px">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div>
+                    <b style="font-size:14px">${esc(m.first_name)} ${esc(m.last_name || '')}</b>
+                    <div class="muted" style="font-size:12px">@${esc(m.username || 'yoq')} · ${m.tests_count} ta test topshirgan</div>
+                  </div>
+                  <span class="badge ${m.avg_percent >= 86 ? 'success' : (m.avg_percent >= 56 ? 'active' : '')}">
+                    ${Math.round(m.avg_percent)}%
+                  </span>
+                </div>
+              </div>
+            `).join('') : '<p class="muted">Guruhda hali o‘quvchilar yo‘q.</p>'}
+          </div>
+        `);
+      } catch (e) {
+        closeModal();
+        toast(e.message, 'err');
+      }
+    }
+
+    function openJoinGroupModal() {
+      openModal(`
+        <div class="modal-sheet-handle"></div>
+        <div class="modal-header">
+          <b style="font-size:16px">Guruhga qo‘shilish</b>
+          <button class="modal-close" onclick="closeModal()">${icon('x', 16)}</button>
+        </div>
+        <p class="muted" style="margin-bottom:12px">O‘qituvchingiz bergan taklif kodini kiriting:</p>
+        <input type="text" id="grp-invite-code" placeholder="Masalan: INF123" style="text-transform:uppercase">
+        <button class="btn" id="btn-join-grp">Guruhga a’zo bo‘lish</button>
+      `);
+
+      $('#btn-join-grp').onclick = async () => {
+        const code = $('#grp-invite-code').value.trim();
+        if (!code) return toast('Kodni kiriting', 'err');
+        try {
+          const res = await api('/student/join-group', { method: 'POST', body: { invite_code: code } });
+          toast(`Siz "${res.group_name}" guruhiga a’zo bo‘ldingiz!`, 'ok');
+          closeModal();
+        } catch (e) {
+          toast(e.message, 'err');
+        }
+      };
+    }
+
+    // ----------------- ADMIN PANEL -----------------
+    async function openAdminPanelModal() {
+      modalLoading('Admin Boshqaruv Paneli');
+      try {
+        const stats = await api('/admin/stats');
+        renderAdminPanelView(stats);
+      } catch (e) {
+        closeModal();
+        toast(e.message, 'err');
+      }
+    }
+
+    function renderAdminPanelView(stats) {
+      openModal(`
+        <div class="modal-sheet-handle"></div>
+        <div class="modal-header">
+          <b style="font-size:17px;display:flex;align-items:center;gap:6px">
+            ${icon('shield', 18)} Admin Boshqaruv Paneli
+          </b>
+          <button class="modal-close" onclick="closeModal()">${icon('x', 16)}</button>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:10px">
+          <div class="card stat"><b>${stats.total_users}</b><span>Foydalanuvchilar</span></div>
+          <div class="card stat"><b>${stats.teachers_count}</b><span>O‘qituvchilar</span></div>
+          <div class="card stat"><b>${stats.premium_users}</b><span>Premium</span></div>
+        </div>
+        <div class="grid-3" style="margin-bottom:14px">
+          <div class="card stat"><b>${stats.registered_today}</b><span>Bugun qo‘shildi</span></div>
+          <div class="card stat"><b>${stats.total_tests}</b><span>Jami testlar</span></div>
+          <div class="card stat"><b>${stats.total_questions}</b><span>Savollar soni</span></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button class="btn gold" onclick="openAdminPaymentsView()">
+            ${icon('creditCard', 16)} To‘lovlar & Cheklar nazorati
+          </button>
+          <button class="btn ghost" onclick="openAdminQuestionsView()">
+            ${icon('fileText', 16)} Savollarni boshqarish
+          </button>
+          <button class="btn" onclick="openAdminExcelUploadView()">
+            ${icon('upload', 16)} Excel orqali test import qilish
+          </button>
+          <button class="btn ghost" onclick="openAdminUsersView()">
+            ${icon('users', 16)} Foydalanuvchilar & Premium
+          </button>
+          <button class="btn ghost" onclick="openAdminChannelsView()">
+            ${icon('shield', 16)} Majburiy kanallar
+          </button>
+        </div>
+      `);
+    }
+
+    async function openAdminPaymentsView() {
+      modalLoading('To‘lovlar & Cheklar');
+      try {
+        const list = await api('/admin/payments');
+        openModal(`
+          <div class="modal-sheet-handle"></div>
+          <div class="modal-header">
+            <b style="font-size:16px">To‘lovlar & Cheklar nazorati</b>
+            <button class="modal-close" onclick="openAdminPanelModal()">${icon('arrowLeft', 16)}</button>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;max-height:58vh;overflow-y:auto">
+            ${list.length ? list.map(p => {
+              const statusBadges = {
+                paid: '<span class="badge success">Tasdiqlangan</span>',
+                submitted: '<span class="badge" style="background:var(--warning-subtle);color:var(--warning);font-weight:700">Chek yuborilgan</span>',
+                pending: '<span class="badge">Kutilmoqda</span>',
+                rejected: '<span class="badge danger">Rad etilgan</span>'
+              };
+              return `
+                <div class="card" style="margin:0;padding:12px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                    <b style="font-size:14px">#${p.id} · ${esc(p.first_name || '')} ${esc(p.last_name || '')}</b>
+                    ${statusBadges[p.status] || `<span class="badge">${p.status}</span>`}
+                  </div>
+                  <div class="muted" style="font-size:12px;margin-bottom:4px">
+                    Telegram: @${esc(p.username || 'yoq')} (ID: <code>${p.user_id}</code>)
+                  </div>
+                  <div class="row" style="margin-bottom:6px;padding:6px 0">
+                    <span class="muted" style="font-size:12px">Tarif: <b>${esc(p.plan_name || '')}</b> (${p.amount?.toLocaleString()} so‘m)</span>
+                    <span class="badge" style="font-size:11px">${(p.provider || '').toUpperCase()}</span>
+                  </div>
+                  ${p.comment ? `
+                    <div style="background:var(--surface-subtle);padding:6px 10px;border-radius:6px;font-size:12px;margin-bottom:8px;user-select:text">
+                      <b>Chek izohi:</b> ${esc(p.comment)}
+                    </div>
+                  ` : ''}
+                  ${p.status !== 'paid' ? `
+                    <div style="display:flex;gap:8px;margin-top:6px">
+                      <button class="btn sm ok" style="flex:1" onclick="approvePayment(${p.id})">Tasdiqlash</button>
+                      <button class="btn sm danger" style="flex:1" onclick="rejectPayment(${p.id})">Rad etish</button>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('') : '<p class="muted">Hozircha to‘lovlar yo‘q.</p>'}
+          </div>
+        `);
+      } catch (e) {
+        closeModal();
+        toast(e.message, 'err');
+      }
+    }
+
+    async function approvePayment(paymentId) {
+      if (!(await askConfirm('Ushbu to‘lovni tasdiqlab, foydalanuvchiga Premium bermoqchimisiz?'))) return;
+      try {
+        await api(`/admin/payments/${paymentId}/approve`, { method: 'POST' });
+        toast('To‘lov tasdiqlandi va Premium faollashdi!', 'ok');
+        openAdminPaymentsView();
+      } catch (e) {
+        toast(e.message, 'err');
+      }
+    }
+
+    async function rejectPayment(paymentId) {
+      if (!(await askConfirm('Ushbu to‘lovni rad etmoqchimisiz?'))) return;
+      try {
+        await api(`/admin/payments/${paymentId}/reject`, { method: 'POST' });
+        toast('To‘lov rad etildi', 'info');
+        openAdminPaymentsView();
+      } catch (e) {
+        toast(e.message, 'err');
+      }
+    }
+
+    function openAdminExcelUploadView() {
+      openModal(`
+        <div class="modal-sheet-handle"></div>
+        <div class="modal-header">
+          <b style="font-size:16px">Excel orqali test import qilish</b>
+          <button class="modal-close" onclick="openAdminPanelModal()">${icon('arrowLeft', 16)}</button>
+        </div>
+        <p class="muted" style="margin-bottom:12px">
+          Excel ustunlari: <code>subject | section | question | option_a | option_b | option_c | option_d | answer | explanation | difficulty | rasm</code>
+        </p>
+
+        <div class="card" style="border:2px dashed var(--border);text-align:center;padding:26px 14px;cursor:pointer;background:var(--surface-subtle)" onclick="$('#excel-file-input').click()">
+          <div style="color:var(--primary);margin-bottom:8px">${icon('upload', 32)}</div>
+          <b style="display:block">.XLSX faylni tanlang</b>
+          <input type="file" id="excel-file-input" accept=".xlsx" style="display:none">
+          <div id="file-chosen-name" class="muted" style="margin-top:6px;font-size:12px">Fayl tanlanmagan</div>
+        </div>
+
+        <button class="btn" id="btn-upload-excel" style="margin-top:12px">Importni boshlash</button>
+        <div id="excel-report" style="margin-top:12px"></div>
+      `);
+
+      $('#excel-file-input').onchange = (e) => {
+        const f = e.target.files[0];
+        if (f) $('#file-chosen-name').textContent = f.name + ' (' + Math.round(f.size / 1024) + ' KB)';
+      };
+
+      $('#btn-upload-excel').onclick = async () => {
+        const f = $('#excel-file-input').files[0];
+        if (!f) return toast('Iltimos, .xlsx faylni tanlang', 'err');
+
+        const fd = new FormData();
+        fd.append('file', f);
+
+        const btn = $('#btn-upload-excel');
+        btn.disabled = true;
+        btn.textContent = 'Yuklanmoqda...';
+
+        try {
+          const res = await api('/admin/questions/import-excel', {
+            method: 'POST',
+            isUpload: true,
+            body: fd
+          });
+          $('#excel-report').innerHTML = `
+            <div class="card alert">
+              <b style="color:var(--success)">Import yakunlandi!</b>
+              <div class="row"><div class="grow">Qo‘shilgan savollar</div><b>${res.added} ta</b></div>
+              <div class="row"><div class="grow">Takroriy savollar</div><b>${res.duplicates} ta</b></div>
+              <div class="row"><div class="grow">Xatolar</div><b>${res.errors.length} ta</b></div>
+              ${res.errors.length ? `<div class="muted" style="font-size:11px;margin-top:6px">${res.errors.slice(0, 5).map(esc).join('<br>')}</div>` : ''}
+            </div>
+          `;
+          toast('Import muvaffaqiyatli bajarildi!', 'ok');
+        } catch (e) {
+          toast(e.message, 'err');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Importni boshlash';
+        }
+      };
+    }
+
+    async function openAdminUsersView(query = '') {
+      if (!query) modalLoading('Foydalanuvchilar');
+      try {
+        const users = await api(`/admin/users?q=${encodeURIComponent(query)}`);
+        openModal(`
+          <div class="modal-sheet-handle"></div>
+          <div class="modal-header">
+            <b style="font-size:16px">Foydalanuvchilar boshqaruvi</b>
+            <button class="modal-close" onclick="openAdminPanelModal()">${icon('arrowLeft', 16)}</button>
+          </div>
+
+          <input type="text" id="user-search-input" value="${esc(query)}" placeholder="Ism yoki username bo‘yicha qidirish..." style="margin-bottom:12px">
+
+          <div style="display:flex;flex-direction:column;gap:8px;max-height:55vh;overflow-y:auto">
+            ${users.length ? users.map(u => `
+              <div class="card" style="margin:0;padding:12px">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                  <div>
+                    <b style="font-size:14px">${esc(u.first_name)} ${esc(u.last_name || '')}</b>
+                    <div class="muted" style="font-size:12px">@${esc(u.username || 'yoq')} · ID: <code>${u.telegram_id}</code></div>
+                    <div style="margin-top:4px">
+                      <span class="badge ${u.role === 'teacher' ? 'active' : ''}">${u.role === 'teacher' ? 'O‘qituvchi' : 'O‘quvchi'}</span>
+                      <span class="badge ${u.is_premium ? 'gold' : ''}">${u.is_premium ? 'Premium' : 'Oddiy'}</span>
+                      ${u.is_blocked ? '<span class="badge danger">Bloklangan</span>' : ''}
+                    </div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:6px">
+                    <button class="btn sm gold" onclick="grantUserPremium(${u.telegram_id})">+30 kun Premium</button>
+                    <button class="btn sm ${u.is_blocked ? 'ok' : 'danger'}" onclick="toggleBlockUser(${u.telegram_id}, ${u.is_blocked ? 0 : 1})">
+                      ${u.is_blocked ? 'Ochish' : 'Bloklash'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `).join('') : '<p class="muted">Foydalanuvchilar topilmadi.</p>'}
+          </div>
+        `);
+
+        const inp = $('#user-search-input');
+        inp.focus();
+        inp.setSelectionRange(inp.value.length, inp.value.length);
+
+        let timeout = null;
+        inp.oninput = (e) => {
+          clearTimeout(timeout);
+          timeout = setTimeout(() => openAdminUsersView(e.target.value), 400);
+        };
+      } catch (e) {
+        toast(e.message, 'err');
+      }
+    }
+
+    async function grantUserPremium(userId) {
+      try {
+        await api(`/admin/users/${userId}/premium`, { method: 'POST', body: { days: 30 } });
+        toast('Foydalanuvchiga 30 kun Premium berildi!', 'ok');
+        openAdminUsersView($('#user-search-input')?.value || '');
+      } catch (e) {
+        toast(e.message, 'err');
+      }
+    }
+
+    async function toggleBlockUser(userId, blockVal) {
+      try {
+        await api(`/admin/users/${userId}/block`, { method: 'POST', body: { is_blocked: blockVal } });
+        toast(blockVal ? 'Foydalanuvchi bloklandi' : 'Blokdan chiqarildi', 'ok');
+        openAdminUsersView($('#user-search-input')?.value || '');
+      } catch (e) {
+        toast(e.message, 'err');
+      }
+    }
+
+    async function openAdminChannelsView() {
+      modalLoading('Majburiy kanallar');
+      try {
+        const channels = await api('/admin/channels');
+        openModal(`
+          <div class="modal-sheet-handle"></div>
+          <div class="modal-header">
+            <b style="font-size:16px">Majburiy a’zolik kanallari</b>
+            <button class="modal-close" onclick="openAdminPanelModal()">${icon('arrowLeft', 16)}</button>
+          </div>
+
+          <div class="card" style="margin-bottom:12px;background:var(--surface-subtle)">
+            <b style="font-size:13px;display:block;margin-bottom:6px">Yangi kanal qo‘shish:</b>
+            <input type="text" id="ch-id" placeholder="@kanal_username yoki -100..." style="margin-bottom:6px">
+            <input type="text" id="ch-title" placeholder="Kanal nomi (masalan: TestPro Rasmiy)" style="margin-bottom:6px">
+            <input type="text" id="ch-link" placeholder="Taklif havolasi (https://t.me/...)" style="margin-bottom:8px">
+            <button class="btn sm" id="btn-add-ch">Kanalni qo‘shish</button>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px">
+            ${channels.length ? channels.map(c => `
+              <div class="card" style="margin:0;padding:12px;display:flex;justify-content:space-between;align-items:center">
+                <div>
+                  <b style="font-size:14px">${esc(c.title || c.chat_id)}</b>
+                  <div class="muted" style="font-size:12px"><code>${esc(c.chat_id)}</code></div>
+                </div>
+                <button class="btn sm danger" onclick="deleteChannel(${c.id})">O‘chirish</button>
+              </div>
+            `).join('') : '<p class="muted">Hozircha majburiy kanallar yo‘q.</p>'}
+          </div>
+        `);
+
+        $('#btn-add-ch').onclick = async () => {
+          const chat_id = $('#ch-id').value.trim();
+          const title = $('#ch-title').value.trim();
+          const invite_link = $('#ch-link').value.trim();
+          if (!chat_id) return toast('Kanal ID yoki usernamesini kiriting', 'err');
+
+          try {
+            await api('/admin/channels', { method: 'POST', body: { chat_id, title, invite_link } });
+            toast('Kanal qo‘shildi!', 'ok');
+            openAdminChannelsView();
+          } catch (e) {
+            toast(e.message, 'err');
+          }
+        };
+      } catch (e) {
+        closeModal();
+        toast(e.message, 'err');
+      }
+    }
+
+    async function deleteChannel(channelId) {
+      if (!(await askConfirm('Kanalni o‘chirmoqchimisiz?'))) return;
+      try {
+        await api(`/admin/channels/${channelId}`, { method: 'DELETE' });
+        toast('Kanal o‘chirildi', 'ok');
+        openAdminChannelsView();
+      } catch (e) {
+        toast(e.message, 'err');
+      }
+    }
+
+    async function openAdminQuestionsView() {
+      modalLoading('Savollar boshqaruvi');
+      try {
+        const list = await api('/admin/questions');
+        openModal(`
+          <div class="modal-sheet-handle"></div>
+          <div class="modal-header">
+            <b style="font-size:16px">Savollar boshqaruvi</b>
+            <button class="modal-close" onclick="openAdminPanelModal()">${icon('arrowLeft', 16)}</button>
+          </div>
+          <button class="btn" style="margin-bottom:12px" onclick="openAddQuestionModal()">
+            ${icon('plus', 16)} Yangi savol qo‘shish
+          </button>
+
+          <div style="display:flex;flex-direction:column;gap:8px;max-height:55vh;overflow-y:auto">
+            ${list.length ? list.map(q => `
+              <div class="card" style="margin:0;padding:12px">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                  <span class="badge">${esc(q.topic_name || '')} · ${q.difficulty}</span>
+                  <button class="btn sm danger" style="padding:4px 8px" onclick="deleteQuestion(${q.id})">O‘chirish</button>
+                </div>
+                <div style="font-size:13px;font-weight:600;line-height:1.4">${esc(q.text)}</div>
+              </div>
+            `).join('') : '<p class="muted">Savollar mavjud emas.</p>'}
+          </div>
+        `);
+      } catch (e) {
+        closeModal();
+        toast(e.message, 'err');
+      }
+    }
+
+    function openAddQuestionModal() {
+      openModal(`
+        <div class="modal-sheet-handle"></div>
+        <div class="modal-header">
+          <b style="font-size:16px">Yangi savol qo‘shish</b>
+          <button class="modal-close" onclick="openAdminQuestionsView()">${icon('arrowLeft', 16)}</button>
+        </div>
+        <label>Savol matni:</label>
+        <textarea id="q-text" rows="3" placeholder="Savol matnini kiriting"></textarea>
+
+        <!-- RASMLI TEST SOZLAMALARI -->
+        <label style="display:flex;justify-content:space-between;align-items:center">
+          <span>Savol rasmi (ixtiyoriy):</span>
+          <span class="muted" style="font-size:11.5px">Sxema, grafik yoki jadval</span>
+        </label>
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <input type="text" id="q-img-url" placeholder="Rasm URL havolasi yoki yuklang" style="margin-bottom:0">
+          <button type="button" class="btn sm ghost" style="flex:none" onclick="$('#q-img-file').click()">
+            ${icon('upload', 14)} Rasm yuklash
+          </button>
+          <input type="file" id="q-img-file" accept="image/*" style="display:none">
+        </div>
+        <div id="q-img-preview" style="display:none;margin-bottom:12px;text-align:center;background:var(--surface-subtle);padding:10px;border-radius:8px">
+          <img id="q-img-preview-tag" src="" alt="Oldindan ko‘rish" style="max-height:140px;border-radius:6px;border:1px solid var(--border)">
+          <div style="margin-top:6px">
+            <button type="button" class="btn sm danger" style="padding:2px 10px;font-size:11px" onclick="clearQuestionImage()">Rasmni o‘chirish</button>
+          </div>
+        </div>
+
+        <label>Variant A:</label>
+        <input type="text" id="q-opt-a" placeholder="A varianti">
+        <label>Variant B:</label>
+        <input type="text" id="q-opt-b" placeholder="B varianti">
+        <label>Variant C:</label>
+        <input type="text" id="q-opt-c" placeholder="C varianti">
+        <label>Variant D:</label>
+        <input type="text" id="q-opt-d" placeholder="D varianti">
+        <label>To‘g‘ri javob:</label>
+        <select id="q-ans">
+          <option value="A">A</option>
+          <option value="B">B</option>
+          <option value="C">C</option>
+          <option value="D">D</option>
+        </select>
+        <label>Kategoriya:</label>
+        <select id="q-cat">
+          <option value="mutaxassislik">Mutaxassislik (Informatika)</option>
+          <option value="kasb_standarti">Kasb standarti</option>
+          <option value="pedagogik_mahorat">Pedagogik mahorat</option>
+        </select>
+        <label>Qiyinlik darajasi:</label>
+        <select id="q-diff">
+          <option value="easy">Oson</option>
+          <option value="medium" selected>O‘rta</option>
+          <option value="hard">Murakkab</option>
+        </select>
+        <label>Izoh / Tushuntirish:</label>
+        <textarea id="q-exp" rows="2" placeholder="Nima uchun bu javob to‘g‘riligi izohi"></textarea>
+        <button class="btn" id="btn-save-q">Saqlash</button>
+      `);
+
+      $('#q-img-url').oninput = (e) => {
+        const val = e.target.value.trim();
+        const p = $('#q-img-preview');
+        const tag = $('#q-img-preview-tag');
+        if (val) {
+          tag.src = val;
+          p.style.display = 'block';
+        } else {
+          p.style.display = 'none';
+        }
+      };
+
+      $('#q-img-file').onchange = async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const fd = new FormData();
+        fd.append('file', f);
+        try {
+          toast('Rasm serverga yuklanmoqda...', 'info');
+          const res = await api('/admin/upload-image', { method: 'POST', isUpload: true, body: fd });
+          $('#q-img-url').value = res.url;
+          $('#q-img-preview-tag').src = res.url;
+          $('#q-img-preview').style.display = 'block';
+          toast('Rasm muvaffaqiyatli yuklandi!', 'ok');
+        } catch (err) {
+          toast(err.message, 'err');
+        }
+      };
+
+      $('#btn-save-q').onclick = async () => {
+        const text = $('#q-text').value.trim();
+        const option_a = $('#q-opt-a').value.trim();
+        const option_b = $('#q-opt-b').value.trim();
+        const option_c = $('#q-opt-c').value.trim();
+        const option_d = $('#q-opt-d').value.trim();
+        const answer = $('#q-ans').value;
+        const category = $('#q-cat').value;
+        const difficulty = $('#q-diff').value;
+        const explanation = $('#q-exp').value.trim();
+        const image_url = $('#q-img-url').value.trim();
+
+        if (!text || !option_a || !option_b) return toast('Savol va kamida 2 ta variantni kiriting', 'err');
+
+        try {
+          await api('/admin/questions', {
+            method: 'POST',
+            body: { text, option_a, option_b, option_c, option_d, answer, category, difficulty, explanation, image_url }
+          });
+          toast('Savol muvaffaqiyatli qo‘shildi!', 'ok');
+          openAdminQuestionsView();
+        } catch (e) {
+          toast(e.message, 'err');
+        }
+      };
+    }
+
+    async function deleteQuestion(id) {
+      if (!(await askConfirm('Haqiqatan ham bu savolni o‘chirmoqchimisiz?'))) return;
+      try {
+        await api(`/admin/questions/${id}`, { method: 'DELETE' });
+        toast('Savol o‘chirildi', 'ok');
+        openAdminQuestionsView();
+      } catch (e) {
+        toast(e.message, 'err');
+      }
+    }
+
+    boot();
+  </script>
+</body>
+
+</html>
